@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ennCreative</title>
-<meta name="claude:search" content="Website jasa kreatif ennCreative untuk pembuatan website, e-commerce, system, design, dan video editor. Pengunjung mengaduk latar marmer gelap di seluruh halaman, mencoba demo tiap layanan (pratinjau website, toko online dengan sisi penjual, kasir, pembuat poster, timeline video), lalu menyusun pesan kebutuhan untuk WhatsApp. Creative agency landing page, dark marble, interactive.">
+<meta name="claude:search" content="Website jasa kreatif ennCreative, dalam enam bahasa, untuk pembuatan website, e-commerce, system, design, dan video editor. Pengunjung mengaduk latar marmer gelap di seluruh halaman, mencoba demo tiap layanan (pratinjau website, toko online dengan sisi penjual, kasir, pembuat poster, timeline video), lalu menyusun pesan kebutuhan untuk WhatsApp. Creative agency landing page, dark marble, interactive.">
 <meta name="description" content="ennCreative: jasa pembuatan website, e-commerce, system, design, dan video editor.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@500;700;800&display=swap">
@@ -28,19 +28,21 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{
 ::placeholder{color:#93aeac;opacity:1}
 :focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+:lang(zh){font-family:Figtree,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif}:lang(ja){font-family:Figtree,"Hiragino Sans","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif}
+:lang(zh) :is(h1,h2,h3),:lang(ja) :is(h1,h2,h3){font-family:Gabarito,"PingFang SC","Hiragino Sans","Microsoft YaHei","Yu Gothic","Noto Sans CJK SC",sans-serif;line-height:1.2}:lang(ja) :is(h2,p){word-break:auto-phrase}:lang(ja) h2{font-size:clamp(28px,3.1vw,40px)}.nb{white-space:nowrap}
 </style>
 </head>
 <body>
 <canvas id="marble" aria-hidden="true"></canvas>
 
 <style>
-header{position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:26px;padding:12px max(5vw,16px);transition:background .25s}
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);transition:background .25s}
 header.on{background:rgba(12,30,34,.93)}
-header .logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 21px Gabarito,sans-serif;text-decoration:none}
-header svg{width:44px;height:44px;flex:none}
+header .logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 23px Gabarito,sans-serif;text-decoration:none}
+.pick{position:relative;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:2px solid #47767c;border-radius:99px;background:rgba(8,21,24,.6);font-weight:700}.pick svg{width:20px;height:20px}.pick select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:16px}.pick select option{color:#0c1e22;background:#fff}.pick:hover{border-color:currentColor}.pick:focus-within{outline:3px solid var(--aqua);outline-offset:3px}
 header nav{display:flex;gap:24px}header nav a{text-decoration:none;font-weight:600;padding:10px 0}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
-header .btn{min-height:44px;padding:8px 18px;white-space:nowrap}header::before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;background:linear-gradient(rgba(12,30,34,.8),transparent);pointer-events:none}@media(max-width:480px){header{gap:10px}header .btn{padding-inline:14px;font-size:15px}header .logo{font-size:18px}}
-@media(max-width:920px){header nav{display:none}}
+header .btn{min-height:44px;padding:8px 18px;white-space:nowrap}header::before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;background:linear-gradient(rgba(12,30,34,.8),transparent);pointer-events:none}@media(max-width:480px){header{gap:8px}header .btn{padding-inline:13px;font-size:14px}header .logo{font-size:18px}.pick{padding:0 10px;font-size:14px;gap:5px}}
+@media(max-width:1000px){header nav{display:none}}
 .hero{position:relative;min-height:min(94svh,860px);display:flex;align-items:flex-end;padding:110px max(5vw,16px) clamp(24px,4vw,48px);cursor:grab;user-select:none;-webkit-user-select:none}
 .hero:active{cursor:grabbing}
 .hero::after{content:"";position:absolute;inset:35% 0 -30%;background:linear-gradient(transparent,rgba(12,30,34,.72) 48%,transparent);pointer-events:none}
@@ -50,15 +52,15 @@ header .btn{min-height:44px;padding:8px 18px;white-space:nowrap}header::before{c
 .hero p{font-size:clamp(18px,2vw,23px);line-height:1.4;max-width:34ch;font-weight:500}
 .hero .go{display:flex;flex-wrap:wrap;gap:10px}
 </style>
-<header id="top"><a class="logo" href="#top" aria-label="ennCreative, ke atas">
-<svg viewBox="0 0 44 44" aria-hidden="true"><defs><clipPath id="lc"><circle cx="22" cy="22" r="22"/></clipPath></defs><g clip-path="url(#lc)"><path fill="#edf1ea" d="M0 0h44v44H0z"/><path d="M-4 12Q12 2 24 12T50 8M-4 36q14 8 26-1t28 2" fill="none" stroke="#8adfe0" stroke-width="4"/><path d="M-4 6Q14-4 26 5t24-3M-4 42q14 6 28 0t28 1" fill="none" stroke="#2c6a70" stroke-width="3"/></g><text x="22" y="29.5" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="800" font-size="22" letter-spacing="-1" fill="#0c1e22">eC</text></svg>ennCreative</a>
-<nav aria-label="Layanan"><a href="#website">Website</a><a href="#ecommerce">E-Commerce</a><a href="#system">System</a><a href="#design">Design</a><a href="#video">Video</a></nav>
+<header id="top"><a class="logo" href="#top">ennCreative</a>
+<nav aria-label="Layanan" data-ta="fLay"><a href="#website" data-t="nW">Website</a><a href="#ecommerce" data-t="nE">E-Commerce</a><a href="#system" data-t="nS">System</a><a href="#design" data-t="nD">Design</a><a href="#video" data-t="nV">Video</a></nav>
+<label class="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zM2.8 12h18.4M12 2.5c-6 6-6 13 0 19 6-6 6-13 0-19z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span id="lcode">ID</span><select id="lang" aria-label="Bahasa" data-ta="fLang"></select></label>
 <a class="btn" href="#kebutuhan" id="navb">Kebutuhan Anda</a></header>
 <main>
 <section class="hero" id="hero"><div class="in">
 <h1>ennCreative</h1>
-<div class="row"><p>Jasa pembuatan website, <span style="white-space:nowrap">e-commerce</span>, system, design, dan video editor. Coba langsung kelimanya di halaman ini.</p>
-<div class="go"><a class="btn" href="#website">Coba layanannya</a><a class="btn line" href="#kebutuhan">Susun kebutuhan</a></div></div>
+<div class="row"><p data-t="hero">Jasa pembuatan website, <span style="white-space:nowrap">e-commerce</span>, system, design, dan video editor. Coba langsung kelimanya di halaman ini.</p>
+<div class="go"><a class="btn" href="#website" data-t="try">Coba layanannya</a><a class="btn line" href="#kebutuhan" data-t="compose">Susun kebutuhan</a></div></div>
 </div></section>
 
 <style>
@@ -84,14 +86,14 @@ header .btn{min-height:44px;padding:8px 18px;white-space:nowrap}header::before{c
 @container(max-width:480px){.web .top span{display:none}.web .main{grid-template-columns:1fr}.web .main svg{order:-1;height:170px}.web .items{gap:10px;padding:10px 14px 18px;font-size:13px}.web .items svg{height:66px}}
 </style>
 <section class="band" id="website"><div class="in svc"><div class="say">
-<h2>Jasa pembuatan website</h2>
-<p>Website yang rapi di laptop dan di HP, dengan isi yang sesuai jenis usaha Anda. Tulis nama usaha Anda dan lihat hasilnya berubah.</p>
-<dl><dt>Bisa dibuat</dt><dd>Profil usaha, landing page, katalog, portofolio, halaman booking</dd><dt>Yang perlu disiapkan</dt><dd>Nama usaha, foto, daftar produk atau layanan, nomor kontak</dd></dl>
+<h2 data-t="hw">Jasa pembuatan website</h2>
+<p data-t="pw">Website yang rapi di laptop dan di HP, dengan isi yang sesuai jenis usaha Anda. Tulis nama usaha Anda dan lihat hasilnya berubah.</p>
+<dl><dt data-t="bisa">Bisa dibuat</dt><dd data-t="bw">Profil usaha, landing page, katalog, portofolio, halaman booking</dd><dt data-t="siap">Yang perlu disiapkan</dt><dd data-t="rw">Nama usaha, foto, daftar produk atau layanan, nomor kontak</dd></dl>
 <button class="btn" data-a="pick:website"></button></div>
-<div><div class="tools"><label class="f" style="flex:1 1 200px">Nama usaha<input id="wname" maxlength="28" autocomplete="off"></label>
-<div class="chips" role="group" aria-label="Jenis usaha"><button data-a="wtype:kafe">Kafe</button><button data-a="wtype:baju">Toko baju</button><button data-a="wtype:vila">Vila</button></div>
-<div class="chips" role="group" aria-label="Ukuran layar"><button data-a="wview:laptop">Laptop</button><button data-a="wview:hp">HP</button></div></div>
-<div class="stage"><div id="web" class="web" aria-live="polite"></div></div><p class="note">Contoh tampilan. Isi dan harga di dalamnya hanya ilustrasi.</p></div>
+<div><div class="tools"><label class="f" style="flex:1 1 200px"><span data-t="lname">Nama usaha</span><input id="wname" maxlength="28" autocomplete="off"></label>
+<div class="chips" role="group" aria-label="Jenis usaha" data-ta="aj"><button data-a="wtype:kafe" data-t="kkafe">Kafe</button><button data-a="wtype:baju" data-t="kbaju">Toko baju</button><button data-a="wtype:vila" data-t="kvila">Vila</button></div>
+<div class="chips" role="group" aria-label="Ukuran layar" data-ta="al"><button data-a="wview:laptop" data-t="laptop">Laptop</button><button data-a="wview:hp" data-t="hp">HP</button></div></div>
+<div class="stage"><div id="web" class="web" aria-live="polite"></div></div><p class="note" data-t="notew">Contoh tampilan. Isi dan harga di dalamnya hanya ilustrasi.</p></div>
 </div></section>
 
 <style>
@@ -111,11 +113,11 @@ header .btn{min-height:44px;padding:8px 18px;white-space:nowrap}header::before{c
 @media(min-width:941px) and (max-width:1120px){#ecommerce .svc{grid-template-columns:minmax(0,1fr)}#ecommerce .say{order:0}}
 </style>
 <section class="band pet" id="ecommerce"><div class="in svc flip"><div class="say">
-<h2>Jasa pembuatan e-commerce</h2>
-<p>Toko online milik Anda sendiri, dari pilih barang sampai paket dikirim. Coba beli satu baju di HP, lalu proses pesanannya di sisi penjual.</p>
-<dl><dt>Bisa dibuat</dt><dd>Katalog dan varian, keranjang, pembayaran, ongkir, status pesanan, portal reseller</dd><dt>Yang perlu disiapkan</dt><dd>Foto dan daftar produk, harga dan stok, rekening atau QRIS, pilihan kurir</dd></dl>
+<h2 data-t="he">Jasa pembuatan e-commerce</h2>
+<p data-t="pe">Toko online milik Anda sendiri, dari pilih barang sampai paket dikirim. Coba beli satu baju di HP, lalu proses pesanannya di sisi penjual.</p>
+<dl><dt data-t="bisa">Bisa dibuat</dt><dd data-t="be">Katalog dan varian, keranjang, pembayaran, ongkir, status pesanan, portal reseller</dd><dt data-t="siap">Yang perlu disiapkan</dt><dd data-t="re">Foto dan daftar produk, harga dan stok, rekening atau QRIS, pilihan kurir</dd></dl>
 <button class="btn" data-a="pick:ecommerce"></button></div>
-<div><div class="ec"><div class="ph" id="ph1" role="group" aria-label="Tampilan pembeli"></div><div class="sel" id="sel" role="group" aria-label="Sisi penjual"></div></div><p class="note">Toko dan pesanan contoh. Tidak ada pembayaran sungguhan.</p></div>
+<div><div class="ec"><div class="ph" id="ph1" role="group" aria-label="Tampilan pembeli" data-ta="ab"></div><div class="sel" id="sel" role="group" aria-label="Sisi penjual" data-ta="as"></div></div><p class="note" data-t="notee">Toko dan pesanan contoh. Tidak ada pembayaran sungguhan.</p></div>
 </div></section>
 
 <style>
@@ -133,13 +135,13 @@ header .btn{min-height:44px;padding:8px 18px;white-space:nowrap}header::before{c
 @media(max-width:640px){.pos{grid-template-columns:minmax(0,1fr)}.pos .rep{grid-template-columns:auto auto}.rep .bars{grid-column:1/-1}}
 </style>
 <section class="band" id="system"><div class="in svc"><div class="say">
-<h2>Jasa pembuatan system</h2>
-<p>Pekerjaan yang masih dicatat manual jadi tercatat sendiri. Coba kasir ini: ketuk produk, lalu bayar. Stok dan laporan ikut berubah.</p>
-<dl><dt>Bisa dibuat</dt><dd>Kasir, stok barang, dashboard laporan, booking, portal admin dan pelanggan</dd><dt>Yang perlu disiapkan</dt><dd>Alur kerja saat ini, contoh catatan atau file Excel, siapa saja yang akan memakai</dd></dl>
+<h2 data-t="hs">Jasa pembuatan system</h2>
+<p data-t="ps">Pekerjaan yang masih dicatat manual jadi tercatat sendiri. Coba kasir ini: ketuk produk, lalu bayar. Stok dan laporan ikut berubah.</p>
+<dl><dt data-t="bisa">Bisa dibuat</dt><dd data-t="bs">Kasir, stok barang, dashboard laporan, booking, portal admin dan pelanggan</dd><dt data-t="siap">Yang perlu disiapkan</dt><dd data-t="rs">Alur kerja saat ini, contoh catatan atau file Excel, siapa saja yang akan memakai</dd></dl>
 <button class="btn" data-a="pick:system"></button></div>
-<div><div class="pos"><div><h3>Produk</h3><div class="prods" id="prods"></div></div>
-<div class="nota"><h3>Nota</h3><ul id="cart"></ul><div class="sum"><span>Total</span><b id="total"></b></div><div class="pay"><button class="btn" id="pay" data-a="pay">Bayar</button><button class="btn line" id="undo" data-a="undo">Batalkan</button></div></div>
-<div class="rep" id="rep" aria-live="polite"></div></div><p class="note">Data contoh. <button data-a="reset" id="reset" style="background:none;border:0;padding:12px 4px;text-decoration:underline;font-weight:600">Ulangi dari awal</button></p></div>
+<div><div class="pos"><div><h3 data-t="produk">Produk</h3><div class="prods" id="prods"></div></div>
+<div class="nota"><h3 data-t="nota">Nota</h3><ul id="cart"></ul><div class="sum"><span data-t="total">Total</span><b id="total"></b></div><div class="pay"><button class="btn" id="pay" data-a="pay" data-t="bayar">Bayar</button><button class="btn line" id="undo" data-a="undo" data-t="batal">Batalkan</button></div></div>
+<div class="rep" id="rep" aria-live="polite"></div></div><p class="note"><span data-t="notes">Data contoh.</span> <button data-a="reset" id="reset" style="background:none;border:0;padding:12px 4px;text-decoration:underline;font-weight:600" data-t="reset">Ulangi dari awal</button></p></div>
 </div></section>
 
 <style>
@@ -155,15 +157,15 @@ header .btn{min-height:44px;padding:8px 18px;white-space:nowrap}header::before{c
 @media(max-width:640px){.dz{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band pet" id="design"><div class="in svc flip"><div class="say">
-<h2>Jasa design</h2>
-<p>Satu ide visual, disusun ulang untuk setiap ukuran. Ganti teks, warna, motif, dan formatnya.</p>
-<dl><dt>Bisa dibuat</dt><dd>Logo dan identitas usaha, konten media sosial, poster, flyer, menu, kemasan</dd><dt>Yang perlu disiapkan</dt><dd>Teks yang harus tampil, ukuran yang dibutuhkan, contoh gaya yang disukai</dd></dl>
+<h2 data-t="hd">Jasa design</h2>
+<p data-t="pd">Satu ide visual, disusun ulang untuk setiap ukuran. Ganti teks, warna, motif, dan formatnya.</p>
+<dl><dt data-t="bisa">Bisa dibuat</dt><dd data-t="bd">Logo dan identitas usaha, konten media sosial, poster, flyer, menu, kemasan</dd><dt data-t="siap">Yang perlu disiapkan</dt><dd data-t="rd">Teks yang harus tampil, ukuran yang dibutuhkan, contoh gaya yang disukai</dd></dl>
 <button class="btn" data-a="pick:design"></button></div>
 <div class="dz"><div class="stage"><div class="poster" id="poster"></div></div>
-<div class="ctl"><label class="f">Judul<input id="dhead" maxlength="32" autocomplete="off"></label><label class="f">Keterangan<input id="dsub" maxlength="44" autocomplete="off"></label>
-<div><span>Format</span><div class="chips" role="group" aria-label="Format"><button data-a="dfmt:feed">Feed</button><button data-a="dfmt:story">Story</button><button data-a="dfmt:banner">Banner</button></div></div>
-<div><span>Motif</span><div class="chips" role="group" aria-label="Motif"><button data-a="dmot:ombak">Ombak</button><button data-a="dmot:surya">Matahari</button><button data-a="dmot:anyam">Anyaman</button></div></div>
-<div><span>Warna</span><div class="sw" id="sw" role="group" aria-label="Warna"></div></div></div></div>
+<div class="ctl"><label class="f"><span data-t="judul">Judul</span><input id="dhead" maxlength="32" autocomplete="off"></label><label class="f"><span data-t="ket">Keterangan</span><input id="dsub" maxlength="44" autocomplete="off"></label>
+<div><span data-t="format">Format</span><div class="chips" role="group" aria-label="Format" data-ta="format"><button data-a="dfmt:feed">Feed</button><button data-a="dfmt:story">Story</button><button data-a="dfmt:banner">Banner</button></div></div>
+<div><span data-t="motif">Motif</span><div class="chips" role="group" aria-label="Motif" data-ta="motif"><button data-a="dmot:ombak" data-t="ombak">Ombak</button><button data-a="dmot:surya" data-t="surya">Matahari</button><button data-a="dmot:anyam" data-t="anyam">Anyaman</button></div></div>
+<div><span data-t="warna">Warna</span><div class="sw" id="sw" role="group" aria-label="Warna" data-ta="warna"></div></div></div></div>
 </div></section>
 
 <style>
@@ -180,12 +182,12 @@ header .btn{min-height:44px;padding:8px 18px;white-space:nowrap}header::before{c
 @media(max-width:820px){.ed,.vh,.vf{grid-template-columns:minmax(0,1fr)}.vf .btn{justify-self:start}}
 </style>
 <section class="band" id="video"><div class="in">
-<div class="vh"><h2>Jasa video editor</h2><p>Potongan rekaman disusun jadi cerita yang enak ditonton. Pilih klip di timeline, ubah urutan dan durasinya, lalu nyalakan warna, teks, dan transisi untuk melihat bedanya.</p></div>
-<div class="ed"><div class="mon"><svg id="mon" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pratinjau video"></svg></div>
-<div class="insp"><h3 id="cname"></h3><div class="chips"><button id="cl" data-a="cmove:-1">Geser kiri</button><button id="cr" data-a="cmove:1">Geser kanan</button><button id="cm" data-a="cdur:-1">Perpendek</button><button id="cp" data-a="cdur:1">Perpanjang</button></div>
-<h3>Sentuhan akhir</h3><div class="chips"><button data-a="fx:color">Warna</button><button data-a="fx:text">Teks</button><button data-a="fx:fade">Transisi</button></div></div>
-<div class="tl"><div class="ctrl"><button class="btn" id="play" data-a="play">Putar</button><span id="tc"></span></div><div class="trk" id="trk"></div><input type="range" id="seek" min="0" max="1000" aria-label="Posisi video"></div></div>
-<div class="vf"><dl><div><dt>Bisa dibuat</dt><dd>Reels dan TikTok, video promosi, dokumentasi acara, video YouTube</dd></div><div><dt>Yang perlu disiapkan</dt><dd>Rekaman mentah, durasi yang diinginkan, contoh video yang disukai</dd></div></dl><button class="btn" data-a="pick:video"></button></div>
+<div class="vh"><h2 data-t="hv">Jasa video editor</h2><p data-t="pv">Potongan rekaman disusun jadi cerita yang enak ditonton. Pilih klip di timeline, ubah urutan dan durasinya, lalu nyalakan warna, teks, dan transisi untuk melihat bedanya.</p></div>
+<div class="ed"><div class="mon"><svg id="mon" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pratinjau video" data-ta="ap"></svg></div>
+<div class="insp"><h3 id="cname"></h3><div class="chips"><button id="cl" data-a="cmove:-1" data-t="gkiri">Geser kiri</button><button id="cr" data-a="cmove:1" data-t="gkanan">Geser kanan</button><button id="cm" data-a="cdur:-1" data-t="pendek">Perpendek</button><button id="cp" data-a="cdur:1" data-t="panjang">Perpanjang</button></div>
+<h3 data-t="akhir">Sentuhan akhir</h3><div class="chips"><button data-a="fx:color" data-t="warna">Warna</button><button data-a="fx:text" data-t="fxt">Teks</button><button data-a="fx:fade" data-t="fxf">Transisi</button></div></div>
+<div class="tl"><div class="ctrl"><button class="btn" id="play" data-a="play">Putar</button><span id="tc"></span></div><div class="trk" id="trk"></div><input type="range" id="seek" min="0" max="1000" aria-label="Posisi video" data-ta="aq"></div></div>
+<div class="vf"><dl><div><dt data-t="bisa">Bisa dibuat</dt><dd data-t="bv">Reels dan TikTok, video promosi, dokumentasi acara, video YouTube</dd></div><div><dt data-t="siap">Yang perlu disiapkan</dt><dd data-t="rv">Rekaman mentah, durasi yang diinginkan, contoh video yang disukai</dd></div></dl><button class="btn" data-a="pick:video"></button></div>
 </div></section>
 
 <style>
@@ -195,11 +197,11 @@ header .btn{min-height:44px;padding:8px 18px;white-space:nowrap}header::before{c
 .how h3{font-size:23px;margin-bottom:8px}
 @media(max-width:820px){.how ol{grid-template-columns:minmax(0,1fr)}.how li{padding:0 0 28px 40px}.how li::before,.how li:last-child::before{top:8px;bottom:-8px;left:8px;right:auto;width:4px;height:auto}.how li:last-child::before{display:none}}
 </style>
-<section class="band how"><div class="in"><h2>Dari obrolan sampai serah terima</h2><ol>
-<li><h3>Ceritakan</h3><p>Kirim kebutuhan Anda lewat formulir di bawah. Belum lengkap pun tidak apa-apa.</p></li>
-<li><h3>Sepakati</h3><p>Lingkup pekerjaan, biaya, dan jadwal dibahas dulu sebelum ada yang dikerjakan.</p></li>
-<li><h3>Tinjau</h3><p>Anda melihat hasil sementara dan memberi masukan selama pengerjaan.</p></li>
-<li><h3>Terima</h3><p>Website dan toko online tayang, system siap dipakai, atau file design dan video dikirim.</p></li></ol></div></section>
+<section class="band how"><div class="in"><h2 data-t="how">Dari obrolan sampai serah terima</h2><ol>
+<li><h3 data-t="c1h">Ceritakan</h3><p data-t="c1p">Kirim kebutuhan Anda lewat formulir di bawah. Belum lengkap pun tidak apa-apa.</p></li>
+<li><h3 data-t="c2h">Sepakati</h3><p data-t="c2p">Lingkup pekerjaan, biaya, dan jadwal dibahas dulu sebelum ada yang dikerjakan.</p></li>
+<li><h3 data-t="c3h">Tinjau</h3><p data-t="c3p">Anda melihat hasil sementara dan memberi masukan selama pengerjaan.</p></li>
+<li><h3 data-t="c4h">Terima</h3><p data-t="c4p">Website dan toko online tayang, system siap dipakai, atau file design dan video dikirim.</p></li></ol></div></section>
 
 <style>
 .brief .g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:32px;align-items:start}
@@ -210,34 +212,918 @@ header .btn{min-height:44px;padding:8px 18px;white-space:nowrap}header::before{c
 .msg .btn{background:var(--ink);color:var(--bone)}.msg .btn.line{background:none;color:var(--ink)}.msg .btn[aria-disabled=true]{opacity:.45}.msg .go{display:flex;flex-wrap:wrap;gap:10px}.msg .note{color:#35525a}
 @media(max-width:820px){.brief .g{grid-template-columns:minmax(0,1fr)}.msg{position:static}}
 @media(max-width:480px){.brief .two{grid-template-columns:minmax(0,1fr)}}
-footer{position:relative;min-height:min(78svh,680px);display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding:90px max(5vw,16px) 34px}
-footer::before{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(12,30,34,.88) 75%);z-index:-1}
-footer b{font:800 clamp(56px,15.2vw,216px)/.86 Gabarito,sans-serif;letter-spacing:-.045em;margin-left:-.04em}footer nav{display:flex;flex-wrap:wrap;gap:0 24px}footer a{padding:10px 0;font-weight:600}
+footer{position:relative;padding-top:clamp(70px,11vw,150px)}
+.ft{max-width:1240px;width:calc(100% - 2*max(5vw,16px));margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,5vw,72px);background:rgba(12,30,34,.72);box-shadow:0 0 34px 26px rgba(12,30,34,.72);border-top:2px solid #47767c;padding-top:30px}
+.ft h3{font-size:21px;margin-bottom:10px}.ft a{display:block;padding:9px 0;font-weight:600;text-decoration:none;line-height:1.35;overflow-wrap:anywhere}.ft a:hover{color:var(--aqua)}.ft a small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:8px}.lg button{min-height:44px;border:2px solid #47767c;border-radius:10px;background:rgba(8,21,24,.6);font-weight:600;padding:6px 10px}.lg button:hover{border-color:currentColor}.lg button[aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.end{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:clamp(90px,15vw,200px);padding:0 max(18px,1.6vw) 20px max(10px,1vw);background:linear-gradient(transparent,rgba(12,30,34,.75))}
+.end b{font:800 clamp(58px,13vw,210px)/.74 Gabarito,sans-serif;letter-spacing:-.045em;padding-bottom:.02em}.end a{font-weight:600;padding:10px 0;text-underline-offset:5px}
+@media(max-width:820px){.ft{grid-template-columns:repeat(2,minmax(0,1fr))}.ft>:last-child{grid-column:1/-1}}@media(max-width:480px){.ft{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:28px 18px}.ft a{font-size:15px}}
+@media(max-width:600px){.end{flex-direction:column-reverse;align-items:flex-start;gap:14px}.end b{font-size:18.6vw}.end a{margin-left:8px}}
 </style>
-<section class="band brief" id="kebutuhan"><div class="in"><h2>Susun kebutuhan Anda</h2><div class="g">
-<form id="form"><div class="q"><span>Layanan yang dibutuhkan</span><div class="chips"><button type="button" data-a="pick:website" data-s>Website</button><button type="button" data-a="pick:ecommerce" data-s>E-Commerce</button><button type="button" data-a="pick:system" data-s>System</button><button type="button" data-a="pick:design" data-s>Design</button><button type="button" data-a="pick:video" data-s>Video editor</button></div></div>
+<section class="band brief" id="kebutuhan"><div class="in"><h2 data-t="bh">Susun kebutuhan Anda</h2><div class="g">
+<form id="form"><div class="q"><span data-t="blay">Layanan yang dibutuhkan</span><div class="chips"><button type="button" data-a="pick:website" data-s data-t="nW">Website</button><button type="button" data-a="pick:ecommerce" data-s data-t="nE">E-Commerce</button><button type="button" data-a="pick:system" data-s data-t="nS">System</button><button type="button" data-a="pick:design" data-s data-t="nD">Design</button><button type="button" data-a="pick:video" data-s data-t="nVE">Video editor</button></div></div>
 <style>#qs{display:grid;gap:22px}#qs:empty{display:none}</style><div id="qs"></div>
-<div class="two"><label class="f">Nama Anda<input id="bname" autocomplete="name"></label><label class="f">Nama usaha (opsional)<input id="bbiz" autocomplete="organization"></label></div>
-<label class="f">Kapan dibutuhkan<select id="btime"><option>Fleksibel</option><option>Secepatnya</option><option>Dalam 1 bulan</option><option>Dalam 2 sampai 3 bulan</option></select></label>
-<label class="f">Ceritakan sedikit<textarea id="bnote" rows="4" placeholder="Misalnya: butuh toko online untuk 40 produk"></textarea></label></form>
-<div class="msg"><h3>Pesan Anda</h3><pre id="msg" aria-live="polite"></pre><div class="go"><a class="btn" id="wa" target="_blank" rel="noopener">Kirim lewat WhatsApp</a><button class="btn line" id="copy" data-a="copy">Salin pesan</button></div><p class="note" id="wan"></p></div>
+<div class="two"><label class="f"><span data-t="bname">Nama Anda</span><input id="bname" autocomplete="name"></label><label class="f"><span data-t="bbiz">Nama usaha (opsional)</span><input id="bbiz" autocomplete="organization"></label></div>
+<label class="f"><span data-t="btime">Kapan dibutuhkan</span><select id="btime"></select></label>
+<label class="f"><span data-t="bnote">Ceritakan sedikit</span><textarea id="bnote" rows="4" placeholder="Misalnya: butuh toko online untuk 40 produk" data-tp="bph"></textarea></label></form>
+<div class="msg"><h3 data-t="msgh">Pesan Anda</h3><pre id="msg" aria-live="polite"></pre><div class="go"><a class="btn" id="wa" target="_blank" rel="noopener" data-t="send">Kirim lewat WhatsApp</a><button class="btn line" id="copy" data-a="copy" data-t="copy">Salin pesan</button></div><p class="note" id="wan"></p></div>
 </div></div></section>
 </main>
-<footer><b>ennCreative</b><nav aria-label="Kaki halaman"><a href="#website">Website</a><a href="#ecommerce">E-Commerce</a><a href="#system">System</a><a href="#design">Design</a><a href="#video">Video editor</a><a href="https://wa.me/6281339800335" target="_blank" rel="noopener">WhatsApp 0813-3980-0335</a><a href="#top">Kembali ke atas</a></nav></footer>
+<footer><div class="ft">
+<nav aria-label="Layanan" data-ta="fLay"><h3 data-t="fLay">Layanan</h3><a href="#website" data-t="nW">Website</a><a href="#ecommerce" data-t="nE">E-Commerce</a><a href="#system" data-t="nS">System</a><a href="#design" data-t="nD">Design</a><a href="#video" data-t="nVE">Video editor</a></nav>
+<div><h3 data-t="fKon">Kontak</h3><a href="https://wa.me/6281339800335" target="_blank" rel="noopener"><small>WhatsApp</small>+62 813-3980-0335</a><a href="https://www.instagram.com/_enncreative/" target="_blank" rel="noopener"><small>Instagram</small>@_enncreative</a><a href="mailto:enncreative26@gmail.com"><small>Email</small>enncreative26@gmail.com</a></div>
+<div><h3 data-t="fLang">Bahasa</h3><div class="lg" id="lg"></div></div></div>
+<div class="end"><b>ennCreative</b><a href="#top" data-t="up">Kembali ke atas</a></div></footer>
 
 <script>
 {
 /* ====== PENGATURAN: isi nomor WhatsApp dengan kode negara, tanpa + atau spasi. Contoh: '6281200000000' ====== */
 const WHATSAPP = '6281339800335';
 
-const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),rp=n=>'Rp'+n.toLocaleString('id-ID');
+/* ====== BAHASA: satu baris per teks, format kunci=teks. Teks tetap bahasa Indonesia diambil langsung dari HTML. ====== */
+const L10={
+id:`
+sv=Jasa Pembuatan Website|Jasa Pembuatan E-Commerce|Jasa Pembuatan System|Jasa Design|Jasa Video Editor
+sx=jasa website|jasa e-commerce|jasa system|jasa design|jasa video editor
+pick=Pilih {x}
+picked=Sudah dipilih: {x}
+qw=Website seperti apa?
+qe=Toko online yang dibutuhkan?
+qs=System untuk apa?
+qd=Apa yang perlu didesain?
+qv=Video untuk apa?
+ow=Profil usaha|Landing page|Katalog|Portofolio|Booking
+oe=Toko baru|Pindah dari marketplace|Pembayaran online|Hitung ongkir|Portal reseller
+os=Kasir|Stok barang|Dashboard laporan|Booking|Portal pelanggan
+od=Logo|Konten media sosial|Poster atau flyer|Menu|Kemasan
+ov=Reels atau TikTok|Promosi|Dokumentasi acara|YouTube
+times=Fleksibel|Secepatnya|Dalam 1 bulan|Dalam 2 sampai 3 bulan
+kafe=Kopi pagi, obrolan panjang|Buka setiap hari pukul 08.00 sampai 22.00.|Lihat menu|Menu|Lokasi|Reservasi|Kopi susu|Matcha|Cokelat
+baju=Ringan dipakai seharian|Koleksi baru, ukuran S sampai XL.|Belanja sekarang|Koleksi|Ukuran|Kontak|Kemeja lipat|Kaus boxy|Atasan linen
+vila=Bangun dengan suara ombak|Tiga kamar, kolam renang, lima menit ke pantai.|Cek tanggal|Kamar|Galeri|Booking|Kamar laut|Kamar taman|Kamar senja
+yourbiz=Nama usaha
+prods=Kopi susu|Croissant|Teh melati|Nasi goreng|Es jeruk|Pisang goreng
+stok=Stok {n}
+habis=Stok habis
+kosong=Ketuk produk untuk mulai nota baru.
+kurang=Kurangi {x}
+tambah=Tambah {x}
+omzet=Omzet hari ini
+trx=Transaksi
+size=Ukuran {x}
+buy=Beli sekarang
+payh=Pembayaran
+payn=Bayar
+ship=Pengiriman
+ships=Reguler|Kilat
+with=Bayar dengan
+pays=QRIS|Transfer bank
+back=Kembali ke toko
+ord=Pesanan #{n}
+sts=Dibayar|Dikemas|Dikirim
+stm=Pesanan sudah masuk ke penjual. Kemas dari daftar pesanan.|Sedang dikemas. Kirim dari daftar pesanan.|Paket dalam perjalanan ke pembeli.
+again=Belanja lagi
+sales=Penjualan
+todo=Perlu dikirim
+inbox=Pesanan masuk
+kemas=Kemas
+kirim=Kirim
+sent=Terkirim
+dhead=Pasar Malam Minggu
+dsub=Sabtu 18.00, Taman Kota
+wname=Kopi Senja
+pals=Merah|Hijau tua|Kuning|Biru
+clips=Matahari terbit|Seduh kopi|Jalan pantai|Malam di kota
+caps=Pagi dimulai di sini.|Diseduh perlahan.|Lalu berangkat.|Sampai lampu menyala.
+klip=Klip: {x}
+sec={n} dtk
+tc={a} dari {b} detik
+jeda=Jeda
+need=Kebutuhan Anda
+mnone=Pilih minimal satu layanan. Pesan untuk ennCreative akan tersusun di sini.
+mhi=Halo ennCreative, saya {n}.
+mhib=Halo ennCreative, saya {n} dari {b}.
+manon=(nama Anda)
+mneed=Saya butuh:
+mtime=Waktu
+mnote=Catatan
+wan=Pesan terbuka di WhatsApp ennCreative dan bisa Anda ubah sebelum dikirim.
+copied=Pesan tersalin
+marked=Teks ditandai, tekan salin
+`,
+en:`
+hero=Websites, e-commerce, business systems, design and video editing. Try all five right on this page.
+try=Try the services
+compose=Plan your project
+nW=Website
+nE=E-commerce
+nS=Systems
+nD=Design
+nV=Video
+nVE=Video editing
+bisa=What we can make
+siap=What to have ready
+hw=Website development
+pw=A website that looks right on laptops and phones, with content that suits your business. Type your business name and watch it change.
+bw=Company profiles, landing pages, catalogues, portfolios, booking pages
+rw=Business name, photos, list of products or services, contact number
+he=E-commerce development
+pe=An online store of your own, from choosing an item to shipping the parcel. Buy a shirt on the phone, then process the order on the seller's side.
+be=Catalogue and variants, cart, payments, shipping rates, order status, reseller portal
+re=Product photos and list, prices and stock, bank account or QRIS, choice of couriers
+hs=Business system development
+ps=Work you still write down by hand gets recorded for you. Try this till: tap products, then take payment. Stock and reports update with it.
+bs=Point of sale, inventory, report dashboards, bookings, admin and customer portals
+rs=How you work today, sample records or Excel files, who will use it
+hd=Design
+pd=One visual idea, rearranged for every size. Change the text, colours, pattern and format.
+bd=Logos and brand identity, social media content, posters, flyers, menus, packaging
+rd=The text to include, the sizes you need, examples of styles you like
+hv=Video editing
+pv=Raw footage arranged into a story worth watching. Pick a clip on the timeline, change its order and length, then switch colour, captions and transitions on to see the difference.
+bv=Reels and TikTok, promo videos, event coverage, YouTube videos
+rv=Raw footage, the length you want, examples of videos you like
+lname=Business name
+kkafe=Café
+kbaju=Clothing shop
+kvila=Villa
+laptop=Laptop
+hp=Phone
+notew=Sample preview. The content and prices are only illustrations.
+notee=Sample store and orders. No real payment is taken.
+notes=Sample data.
+reset=Start over
+produk=Products
+nota=Bill
+total=Total
+bayar=Pay
+batal=Undo
+judul=Title
+ket=Details
+format=Format
+motif=Pattern
+ombak=Waves
+surya=Sun
+anyam=Weave
+warna=Colour
+gkiri=Move left
+gkanan=Move right
+pendek=Shorten
+panjang=Lengthen
+akhir=Finishing touches
+fxt=Captions
+fxf=Transitions
+putar=Play
+how=From first chat to handover
+c1h=Tell us
+c1p=Send what you need with the form below. It doesn't have to be complete.
+c2h=Agree
+c2p=Scope, cost and schedule are discussed before any work begins.
+c3h=Review
+c3p=You see work in progress and give feedback along the way.
+c4h=Receive
+c4p=Your website or store goes live, your system is ready to use, or your design and video files are delivered.
+bh=Plan your project
+blay=Services you need
+bname=Your name
+bbiz=Business name (optional)
+btime=When do you need it?
+bnote=Tell us a little more
+bph=For example: an online store for 40 products
+msgh=Your message
+send=Send on WhatsApp
+copy=Copy message
+fLay=Services
+fKon=Contact
+fLang=Language
+up=Back to top
+aj=Type of business
+al=Screen size
+ap=Video preview
+aq=Video position
+ab=Buyer's view
+as=Seller's side
+sv=Website development|E-commerce development|Business system development|Design|Video editing
+sx=website|e-commerce|systems|design|video editing
+pick=Choose {x}
+picked=Chosen: {x}
+qw=What kind of website?
+qe=What does your store need?
+qs=What is the system for?
+qd=What needs designing?
+qv=What is the video for?
+ow=Company profile|Landing page|Catalogue|Portfolio|Booking
+oe=New store|Moving from a marketplace|Online payments|Shipping rates|Reseller portal
+os=Point of sale|Inventory|Report dashboard|Booking|Customer portal
+od=Logo|Social media content|Poster or flyer|Menu|Packaging
+ov=Reels or TikTok|Promotion|Event coverage|YouTube
+times=Flexible|As soon as possible|Within 1 month|Within 2 to 3 months
+kafe=Morning coffee, long conversations|Open every day from 08:00 to 22:00.|See the menu|Menu|Location|Reservations|Milk coffee|Matcha|Chocolate
+baju=Light enough for all day|New collection, sizes S to XL.|Shop now|Collection|Sizes|Contact|Pleated shirt|Boxy tee|Linen top
+vila=Wake up to the sound of waves|Three rooms, a pool, five minutes from the beach.|Check dates|Rooms|Gallery|Booking|Sea room|Garden room|Sunset room
+yourbiz=Business name
+prods=Milk coffee|Croissant|Jasmine tea|Fried rice|Iced orange|Fried banana
+stok={n} in stock
+habis=Sold out
+kosong=Tap a product to start a new bill.
+kurang=Remove one {x}
+tambah=Add one {x}
+omzet=Today's sales
+trx=Transactions
+size=Size {x}
+buy=Buy now
+payh=Checkout
+payn=Pay now
+ship=Shipping
+ships=Standard|Express
+with=Pay with
+pays=QRIS|Bank transfer
+back=Back to store
+ord=Order #{n}
+sts=Paid|Packed|Shipped
+stm=The seller has received the order. Pack it from the order list.|Being packed. Ship it from the order list.|The parcel is on its way to the buyer.
+again=Shop again
+sales=Sales
+todo=To ship
+inbox=Incoming orders
+kemas=Pack
+kirim=Ship
+sent=Shipped
+dhead=Saturday Night Market
+dsub=Saturday 6 pm, City Park
+wname=Dusk Coffee
+pals=Red|Dark green|Yellow|Blue
+clips=Sunrise|Brewing coffee|Beach road|City at night
+caps=Morning starts here.|Brewed slowly.|Then off we go.|Until the lights come on.
+klip=Clip: {x}
+sec={n} sec
+tc={a} of {b} seconds
+jeda=Pause
+need=Your project
+mnone=Choose at least one service. Your message to ennCreative will take shape here.
+mhi=Hello ennCreative, I'm {n}.
+mhib=Hello ennCreative, I'm {n} from {b}.
+manon=(your name)
+mneed=I need:
+mtime=Timing
+mnote=Notes
+wan=The message opens in ennCreative's WhatsApp chat, and you can edit it before sending.
+copied=Message copied
+marked=Text selected, press copy
+`,
+es:`
+hero=Sitios web, e-commerce, sistemas para empresas, diseño y edición de video. Pruebe los cinco en esta misma página.
+try=Probar los servicios
+compose=Planear su proyecto
+nW=Sitio web
+nE=E-commerce
+nS=Sistemas
+nD=Diseño
+nV=Video
+nVE=Edición de video
+bisa=Qué podemos crear
+siap=Qué conviene preparar
+hw=Creación de sitios web
+pw=Un sitio que se ve bien en la computadora y en el celular, con contenido adecuado para su negocio. Escriba el nombre de su negocio y vea cómo cambia.
+bw=Perfil de empresa, landing page, catálogo, portafolio, página de reservas
+rw=Nombre del negocio, fotos, lista de productos o servicios, número de contacto
+he=Creación de e-commerce
+pe=Una tienda en línea propia, desde elegir el producto hasta enviar el paquete. Compre una camisa en el celular y procese el pedido del lado del vendedor.
+be=Catálogo y variantes, carrito, pagos, costos de envío, estado del pedido, portal de revendedores
+re=Fotos y lista de productos, precios y existencias, cuenta bancaria o QRIS, empresas de envío
+hs=Desarrollo de sistemas
+ps=Lo que hoy anota a mano queda registrado solo. Pruebe esta caja: toque productos y cobre. Las existencias y los informes se actualizan.
+bs=Punto de venta, inventario, paneles de informes, reservas, portales para administración y clientes
+rs=Cómo trabaja hoy, registros o archivos de Excel de ejemplo, quiénes lo usarán
+hd=Diseño
+pd=Una idea visual, reorganizada para cada tamaño. Cambie el texto, los colores, el motivo y el formato.
+bd=Logotipos e identidad, contenido para redes sociales, carteles, volantes, menús, empaques
+rd=El texto que debe aparecer, los tamaños que necesita, ejemplos de estilos que le gusten
+hv=Edición de video
+pv=Tomas sueltas convertidas en una historia que da gusto ver. Elija un clip en la línea de tiempo, cambie su orden y duración, y active color, textos y transiciones para ver la diferencia.
+bv=Reels y TikTok, videos promocionales, cobertura de eventos, videos de YouTube
+rv=Material sin editar, la duración deseada, ejemplos de videos que le gusten
+lname=Nombre del negocio
+kkafe=Café
+kbaju=Tienda de ropa
+kvila=Villa
+laptop=Laptop
+hp=Celular
+notew=Vista de ejemplo. El contenido y los precios son solo ilustrativos.
+notee=Tienda y pedidos de ejemplo. No se realiza ningún pago real.
+notes=Datos de ejemplo.
+reset=Empezar de nuevo
+produk=Productos
+nota=Cuenta
+total=Total
+bayar=Cobrar
+batal=Deshacer
+judul=Título
+ket=Detalles
+format=Formato
+motif=Motivo
+ombak=Olas
+surya=Sol
+anyam=Tejido
+warna=Color
+gkiri=Mover a la izquierda
+gkanan=Mover a la derecha
+pendek=Acortar
+panjang=Alargar
+akhir=Toques finales
+fxt=Textos
+fxf=Transiciones
+putar=Reproducir
+how=De la primera charla a la entrega
+c1h=Cuéntenos
+c1p=Envíe lo que necesita con el formulario de abajo. No tiene que estar completo.
+c2h=Acordar
+c2p=El alcance, el costo y el calendario se definen antes de empezar a trabajar.
+c3h=Revisar
+c3p=Usted ve los avances y da su opinión durante el trabajo.
+c4h=Recibir
+c4p=Su sitio o tienda se publica, su sistema queda listo para usar, o se entregan los archivos de diseño y video.
+bh=Planee su proyecto
+blay=Servicios que necesita
+bname=Su nombre
+bbiz=Nombre del negocio (opcional)
+btime=¿Para cuándo lo necesita?
+bnote=Cuéntenos un poco más
+bph=Por ejemplo: una tienda en línea para 40 productos
+msgh=Su mensaje
+send=Enviar por WhatsApp
+copy=Copiar mensaje
+fLay=Servicios
+fKon=Contacto
+fLang=Idioma
+up=Volver arriba
+aj=Tipo de negocio
+al=Tamaño de pantalla
+ap=Vista previa del video
+aq=Posición del video
+ab=Vista del comprador
+as=Lado del vendedor
+sv=Creación de sitios web|Creación de e-commerce|Desarrollo de sistemas|Diseño|Edición de video
+sx=sitio web|e-commerce|sistemas|diseño|edición de video
+pick=Elegir {x}
+picked=Elegido: {x}
+qw=¿Qué tipo de sitio web?
+qe=¿Qué necesita su tienda?
+qs=¿Para qué es el sistema?
+qd=¿Qué hay que diseñar?
+qv=¿Para qué es el video?
+ow=Perfil de empresa|Landing page|Catálogo|Portafolio|Reservas
+oe=Tienda nueva|Migrar desde un marketplace|Pagos en línea|Costos de envío|Portal de revendedores
+os=Punto de venta|Inventario|Panel de informes|Reservas|Portal de clientes
+od=Logotipo|Contenido para redes|Cartel o volante|Menú|Empaque
+ov=Reels o TikTok|Promoción|Cobertura de eventos|YouTube
+times=Flexible|Lo antes posible|En 1 mes|En 2 o 3 meses
+kafe=Café temprano, charlas largas|Abierto todos los días de 08:00 a 22:00.|Ver el menú|Menú|Ubicación|Reservas|Café con leche|Matcha|Chocolate
+baju=Ligera para todo el día|Nueva colección, tallas S a XL.|Comprar ahora|Colección|Tallas|Contacto|Camisa plisada|Camiseta boxy|Blusa de lino
+vila=Despierte con el sonido de las olas|Tres habitaciones, piscina, a cinco minutos de la playa.|Ver fechas|Habitaciones|Galería|Reservas|Habitación mar|Habitación jardín|Habitación ocaso
+yourbiz=Nombre del negocio
+prods=Café con leche|Croissant|Té de jazmín|Arroz frito|Naranja helada|Plátano frito
+stok=Quedan {n}
+habis=Agotado
+kosong=Toque un producto para abrir una cuenta nueva.
+kurang=Quitar {x}
+tambah=Agregar {x}
+omzet=Ventas de hoy
+trx=Transacciones
+size=Talla {x}
+buy=Comprar ahora
+payh=Pago
+payn=Pagar
+ship=Envío
+ships=Estándar|Exprés
+with=Pagar con
+pays=QRIS|Transferencia
+back=Volver a la tienda
+ord=Pedido #{n}
+sts=Pagado|Empacado|Enviado
+stm=El vendedor recibió el pedido. Empáquelo desde la lista de pedidos.|Se está empacando. Envíelo desde la lista de pedidos.|El paquete va en camino al comprador.
+again=Seguir comprando
+sales=Ventas
+todo=Por enviar
+inbox=Pedidos recibidos
+kemas=Empacar
+kirim=Enviar
+sent=Enviado
+dhead=Mercado Nocturno
+dsub=Sábado 18:00, Parque Central
+wname=Café Ocaso
+pals=Rojo|Verde oscuro|Amarillo|Azul
+clips=Amanecer|Preparar café|Camino a la playa|Ciudad de noche
+caps=La mañana empieza aquí.|Preparado sin prisa.|Y nos vamos.|Hasta que se encienden las luces.
+klip=Clip: {x}
+sec={n} s
+tc={a} de {b} segundos
+jeda=Pausa
+need=Su proyecto
+mnone=Elija al menos un servicio. Su mensaje para ennCreative se irá formando aquí.
+mhi=Hola, ennCreative. Soy {n}.
+mhib=Hola, ennCreative. Soy {n}, de {b}.
+manon=(su nombre)
+mneed=Necesito:
+mtime=Plazo
+mnote=Notas
+wan=El mensaje se abre en el WhatsApp de ennCreative y puede editarlo antes de enviarlo.
+copied=Mensaje copiado
+marked=Texto seleccionado, pulse copiar
+`,
+fr:`
+hero=Sites web, e-commerce, systèmes de gestion, design et montage vidéo. Essayez les cinq directement sur cette page.
+try=Essayer les services
+compose=Préparer votre projet
+nW=Site web
+nE=E-commerce
+nS=Systèmes
+nD=Design
+nV=Vidéo
+nVE=Montage vidéo
+bisa=Ce que nous pouvons créer
+siap=Ce qu'il faut préparer
+hw=Création de sites web
+pw=Un site soigné sur ordinateur comme sur mobile, avec un contenu adapté à votre activité. Saisissez le nom de votre entreprise et voyez le résultat changer.
+bw=Site vitrine, landing page, catalogue, portfolio, page de réservation
+rw=Nom de l'entreprise, photos, liste des produits ou services, numéro de contact
+he=Création d'e-commerce
+pe=Votre propre boutique en ligne, du choix de l'article à l'expédition du colis. Achetez une chemise sur le téléphone, puis traitez la commande côté vendeur.
+be=Catalogue et variantes, panier, paiement, frais de port, suivi de commande, portail revendeurs
+re=Photos et liste des produits, prix et stocks, compte bancaire ou QRIS, choix des transporteurs
+hs=Création de systèmes de gestion
+ps=Ce que vous notez encore à la main s'enregistre tout seul. Essayez cette caisse : touchez des produits, puis encaissez. Le stock et les rapports suivent.
+bs=Caisse, stock, tableaux de bord, réservations, portails administrateur et client
+rs=Votre façon de travailler actuelle, des exemples de registres ou de fichiers Excel, les futurs utilisateurs
+hd=Design
+pd=Une idée visuelle, recomposée pour chaque format. Changez le texte, les couleurs, le motif et le format.
+bd=Logo et identité, contenus pour réseaux sociaux, affiches, flyers, menus, emballages
+rd=Le texte à afficher, les formats souhaités, des exemples de styles que vous aimez
+hv=Montage vidéo
+pv=Des rushes assemblés en une histoire agréable à regarder. Choisissez un clip, changez son ordre et sa durée, puis activez couleur, textes et transitions pour voir la différence.
+bv=Reels et TikTok, vidéos promotionnelles, captation d'événements, vidéos YouTube
+rv=Les rushes, la durée souhaitée, des exemples de vidéos que vous aimez
+lname=Nom de l'entreprise
+kkafe=Café
+kbaju=Boutique de mode
+kvila=Villa
+laptop=Ordinateur
+hp=Mobile
+notew=Aperçu d'exemple. Le contenu et les prix sont donnés à titre d'illustration.
+notee=Boutique et commandes d'exemple. Aucun paiement réel n'est effectué.
+notes=Données d'exemple.
+reset=Recommencer
+produk=Produits
+nota=Addition
+total=Total
+bayar=Encaisser
+batal=Annuler
+judul=Titre
+ket=Détails
+format=Format
+motif=Motif
+ombak=Vagues
+surya=Soleil
+anyam=Tressage
+warna=Couleur
+gkiri=Vers la gauche
+gkanan=Vers la droite
+pendek=Raccourcir
+panjang=Allonger
+akhir=Finitions
+fxt=Textes
+fxf=Transitions
+putar=Lire
+how=Du premier échange à la livraison
+c1h=Racontez
+c1p=Envoyez votre besoin avec le formulaire ci-dessous. Il n'a pas besoin d'être complet.
+c2h=Convenir
+c2p=Le périmètre, le coût et le calendrier sont discutés avant tout travail.
+c3h=Relire
+c3p=Vous voyez l'avancement et donnez votre avis en cours de route.
+c4h=Recevoir
+c4p=Votre site ou boutique est en ligne, votre système est prêt, ou vos fichiers design et vidéo sont livrés.
+bh=Préparez votre projet
+blay=Services souhaités
+bname=Votre nom
+bbiz=Nom de l'entreprise (facultatif)
+btime=Pour quand ?
+bnote=Dites-nous en un peu plus
+bph=Par exemple : une boutique en ligne pour 40 produits
+msgh=Votre message
+send=Envoyer sur WhatsApp
+copy=Copier le message
+fLay=Services
+fKon=Contact
+fLang=Langue
+up=Haut de page
+aj=Type d'activité
+al=Taille d'écran
+ap=Aperçu vidéo
+aq=Position dans la vidéo
+ab=Vue de l'acheteur
+as=Côté vendeur
+sv=Création de sites web|Création d'e-commerce|Création de systèmes de gestion|Design|Montage vidéo
+sx=site web|e-commerce|systèmes|design|montage vidéo
+pick=Choisir : {x}
+picked=Choisi : {x}
+qw=Quel type de site ?
+qe=De quoi votre boutique a-t-elle besoin ?
+qs=À quoi servira le système ?
+qd=Que faut-il concevoir ?
+qv=À quoi servira la vidéo ?
+ow=Site vitrine|Landing page|Catalogue|Portfolio|Réservation
+oe=Nouvelle boutique|Quitter une marketplace|Paiement en ligne|Frais de port|Portail revendeurs
+os=Caisse|Stock|Tableau de bord|Réservation|Portail client
+od=Logo|Contenus réseaux sociaux|Affiche ou flyer|Menu|Emballage
+ov=Reels ou TikTok|Promotion|Événement|YouTube
+times=Flexible|Dès que possible|Sous 1 mois|Sous 2 à 3 mois
+kafe=Café du matin, longues discussions|Ouvert tous les jours de 8 h à 22 h.|Voir la carte|Carte|Adresse|Réserver|Café au lait|Matcha|Chocolat
+baju=Léger toute la journée|Nouvelle collection, tailles S à XL.|Acheter|Collection|Tailles|Contact|Chemise plissée|T-shirt boxy|Haut en lin
+vila=Au réveil, le bruit des vagues|Trois chambres, piscine, à cinq minutes de la plage.|Voir les dates|Chambres|Galerie|Réserver|Chambre mer|Chambre jardin|Chambre couchant
+yourbiz=Nom de l'entreprise
+prods=Café au lait|Croissant|Thé au jasmin|Riz sauté|Orange glacée|Banane frite
+stok=Stock : {n}
+habis=Épuisé
+kosong=Touchez un produit pour commencer une addition.
+kurang=Retirer {x}
+tambah=Ajouter {x}
+omzet=Ventes du jour
+trx=Transactions
+size=Taille {x}
+buy=Acheter
+payh=Paiement
+payn=Payer
+ship=Livraison
+ships=Standard|Express
+with=Payer avec
+pays=QRIS|Virement
+back=Retour à la boutique
+ord=Commande #{n}
+sts=Payée|Emballée|Expédiée
+stm=Le vendeur a reçu la commande. Emballez-la depuis la liste.|En cours d'emballage. Expédiez-la depuis la liste.|Le colis est en route vers l'acheteur.
+again=Continuer mes achats
+sales=Ventes
+todo=À expédier
+inbox=Commandes reçues
+kemas=Emballer
+kirim=Expédier
+sent=Expédiée
+dhead=Marché de Nuit
+dsub=Samedi 18 h, Parc de la Ville
+wname=Café Crépuscule
+pals=Rouge|Vert foncé|Jaune|Bleu
+clips=Lever du soleil|Préparer le café|Route de la plage|Ville la nuit
+caps=Le matin commence ici.|Infusé lentement.|Puis on part.|Jusqu'aux premières lumières.
+klip=Clip : {x}
+sec={n} s
+tc={a} sur {b} secondes
+jeda=Pause
+need=Votre projet
+mnone=Choisissez au moins un service. Votre message à ennCreative se composera ici.
+mhi=Bonjour ennCreative, je suis {n}.
+mhib=Bonjour ennCreative, je suis {n}, de {b}.
+manon=(votre nom)
+mneed=J'ai besoin de :
+mtime=Délai
+mnote=Remarques
+wan=Le message s'ouvre dans le WhatsApp d'ennCreative et vous pouvez le modifier avant l'envoi.
+copied=Message copié
+marked=Texte sélectionné, appuyez sur copier
+`,
+zh:`
+hero=网站制作、电商搭建、业务系统、平面设计和视频剪辑。五项服务都可以在本页直接试用。
+try=试用服务
+compose=填写需求
+nW=网站
+nE=电商
+nS=系统
+nD=设计
+nV=视频
+nVE=视频剪辑
+bisa=可以制作
+siap=需要准备
+hw=网站制作
+pw=在电脑和手机上都整齐美观，内容贴合您的行业。输入您的店名，看看页面如何变化。
+bw=企业介绍、落地页、产品目录、作品集、预约页面
+rw=店名、照片、产品或服务清单、联系电话
+he=电商网站制作
+pe=属于您自己的网店，从选购商品到寄出包裹。先在手机上买一件衣服，再到卖家端处理订单。
+be=商品目录与规格、购物车、支付、运费、订单状态、分销商后台
+re=商品照片与清单、价格与库存、银行账户或 QRIS、快递选择
+hs=业务系统开发
+ps=原本手工记录的工作，现在自动入账。试试这个收银台：点选商品再结账，库存和报表会同步更新。
+bs=收银、库存、报表看板、预约、管理员与客户后台
+rs=目前的工作流程、记录或 Excel 示例、使用人员
+hd=平面设计
+pd=一个视觉创意，适配每一种尺寸。可以更换文字、颜色、图案和版式。
+bd=标志与品牌形象、社交媒体内容、海报、传单、菜单、包装
+rd=需要出现的文字、所需尺寸、喜欢的风格示例
+hv=视频剪辑
+pv=把零散素材剪成好看的故事。在时间轴上选择片段，调整顺序和时长，再开启调色、字幕和转场，看看有什么不同。
+bv=Reels 与 TikTok、宣传视频、活动记录、YouTube 视频
+rv=原始素材、希望的时长、喜欢的视频示例
+lname=店名
+kkafe=咖啡馆
+kbaju=服装店
+kvila=别墅
+laptop=电脑
+hp=手机
+notew=示例页面，内容和价格仅供展示。
+notee=示例店铺和订单，不会产生真实付款。
+notes=示例数据。
+reset=重新开始
+produk=商品
+nota=账单
+total=合计
+bayar=结账
+batal=撤销
+judul=标题
+ket=说明
+format=版式
+motif=图案
+ombak=海浪
+surya=太阳
+anyam=编织
+warna=颜色
+gkiri=左移
+gkanan=右移
+pendek=缩短
+panjang=延长
+akhir=后期效果
+fxt=字幕
+fxf=转场
+putar=播放
+how=从沟通到交付
+c1h=说明需求
+c1p=通过下方表单发送您的需求，不完整也没关系。
+c2h=确认方案
+c2p=开工之前，先商定工作范围、费用和时间。
+c3h=查看进度
+c3p=制作过程中，您可以查看阶段成果并提出意见。
+c4h=完成交付
+c4p=网站或网店上线，系统可以使用，或交付设计与视频文件。
+bh=填写您的需求
+blay=需要的服务
+bname=您的姓名
+bbiz=店名或公司名（选填）
+btime=何时需要
+bnote=简单介绍一下
+bph=例如：需要一个有 40 件商品的网店
+msgh=您的消息
+send=通过 WhatsApp 发送
+copy=复制消息
+fLay=服务
+fKon=联系方式
+fLang=语言
+up=返回顶部
+aj=行业类型
+al=屏幕尺寸
+ap=视频预览
+aq=视频位置
+ab=买家界面
+as=卖家端
+sv=网站制作|电商网站制作|业务系统开发|平面设计|视频剪辑
+sx=网站制作|电商制作|系统开发|平面设计|视频剪辑
+pick=选择{x}
+picked=已选择：{x}
+qw=需要哪种网站？
+qe=网店需要什么？
+qs=系统用来做什么？
+qd=需要设计什么？
+qv=视频用于什么？
+ow=企业介绍|落地页|产品目录|作品集|预约
+oe=新开网店|从电商平台迁移|在线支付|运费计算|分销商后台
+os=收银|库存|报表看板|预约|客户后台
+od=标志|社交媒体内容|海报或传单|菜单|包装
+ov=Reels 或 TikTok|宣传推广|活动记录|YouTube
+times=时间灵活|尽快|1 个月内|2 到 3 个月内
+kafe=清晨咖啡，慢慢聊|每天 08:00 至 22:00 营业。|查看菜单|菜单|位置|订位|牛奶咖啡|抹茶|巧克力
+baju=轻盈舒适一整天|新品系列，S 至 XL 码。|立即选购|系列|尺码|联系|褶裥衬衫|宽松 T 恤|亚麻上衣
+vila=在海浪声中醒来|三间客房，带泳池，五分钟到海滩。|查看日期|客房|图库|预订|海景房|花园房|日落房
+yourbiz=店名
+prods=牛奶咖啡|牛角包|茉莉花茶|炒饭|冰橙汁|炸香蕉
+stok=库存 {n}
+habis=售罄
+kosong=点选商品，开始新账单。
+kurang=减少{x}
+tambah=增加{x}
+omzet=今日营业额
+trx=交易数
+size=尺码 {x}
+buy=立即购买
+payh=付款
+payn=立即付款
+ship=配送
+ships=普通|加急
+with=付款方式
+pays=QRIS|银行转账
+back=返回店铺
+ord=订单 #{n}
+sts=已付款|已打包|已发货
+stm=卖家已收到订单，请在订单列表中打包。|正在打包，请在订单列表中发货。|包裹正在送往买家。
+again=继续购物
+sales=销售额
+todo=待发货
+inbox=新订单
+kemas=打包
+kirim=发货
+sent=已发货
+dhead=周六夜市
+dsub=周六 18:00，城市公园
+wname=暮光咖啡
+pals=红色|深绿|黄色|蓝色
+clips=日出|冲咖啡|海边公路|城市夜晚
+caps=清晨从这里开始。|慢慢冲泡。|然后出发。|直到华灯初上。
+klip=片段：{x}
+sec={n} 秒
+tc={a} / {b} 秒
+jeda=暂停
+need=您的需求
+mnone=请至少选择一项服务，发给 ennCreative 的消息会在这里生成。
+mhi=您好 ennCreative，我是{n}。
+mhib=您好 ennCreative，我是{b}的{n}。
+manon=（您的姓名）
+mneed=我需要：
+mtime=时间
+mnote=备注
+wan=消息会在 ennCreative 的 WhatsApp 对话中打开，发送前可以修改。
+copied=已复制
+marked=文字已选中，请按复制
+`,
+ja:`
+hero=ウェブサイト、EC サイト、業務システム、デザイン、動画編集。5 つすべてをこのページで試せます。
+try=サービスを試す
+compose=要望をまとめる
+nW=ウェブサイト
+nE=EC サイト
+nS=システム
+nD=デザイン
+nV=動画
+nVE=動画編集
+bisa=制作できるもの
+siap=ご用意いただくもの
+hw=ウェブサイト制作
+pw=パソコンでもスマホでも見やすく、業種に合った内容のサイトです。店名を入力すると表示が変わります。
+bw=会社紹介、ランディングページ、カタログ、ポートフォリオ、予約ページ
+rw=店名、写真、商品やサービスの一覧、連絡先
+he=EC サイト制作
+pe=商品選びから発送まで、自分だけのオンラインストア。スマホで服を 1 着買って、販売者側で注文を処理してみてください。
+be=カタログとバリエーション、カート、決済、送料、注文状況、販売代理店ページ
+re=商品写真と一覧、価格と在庫、銀行口座または QRIS、配送業者
+hs=業務システム開発
+ps=手書きの記録が自動で残ります。このレジで商品を選んで会計すると、在庫とレポートも更新されます。
+bs=レジ、在庫管理、レポート画面、予約、管理者と顧客のページ
+rs=現在の作業の流れ、記録や Excel の例、利用する人
+hd=デザイン
+pd=ひとつのアイデアを、あらゆるサイズに合わせて構成します。文字、色、模様、形式を変えてみてください。
+bd=ロゴとブランド、SNS 用コンテンツ、ポスター、チラシ、メニュー、パッケージ
+rd=入れたい文字、必要なサイズ、好みのデザイン例
+hv=動画編集
+pv=撮った素材を、見たくなる物語に仕上げます。クリップの順番と長さを変え、色補正、字幕、トランジションを入れて違いを確かめてください。
+bv=Reels と TikTok、プロモーション動画、イベント記録、YouTube 動画
+rv=元の映像、希望の長さ、好みの動画例
+lname=店名
+kkafe=カフェ
+kbaju=洋服店
+kvila=ヴィラ
+laptop=パソコン
+hp=スマホ
+notew=表示例です。内容と価格は見本です。
+notee=見本のストアと注文です。実際の支払いは発生しません。
+notes=サンプルデータです。
+reset=最初からやり直す
+produk=商品
+nota=伝票
+total=合計
+bayar=会計する
+batal=取り消す
+judul=タイトル
+ket=詳細
+format=形式
+motif=模様
+ombak=波
+surya=太陽
+anyam=編み目
+warna=色
+gkiri=左へ移動
+gkanan=右へ移動
+pendek=短くする
+panjang=長くする
+akhir=仕上げ
+fxt=字幕
+fxf=トランジション
+putar=再生
+how=ご相談から納品まで
+c1h=伝える
+c1p=下のフォームからご要望をお送りください。決まっていない点があっても大丈夫です。
+c2h=決める
+c2p=作業を始める前に、内容、費用、日程を話し合います。
+c3h=確認する
+c3p=制作の途中経過を見て、ご意見をいただけます。
+c4h=受け取る
+c4p=サイトやストアの公開、システムの利用開始、またはデザインと動画の納品です。
+bh=ご要望をまとめる
+blay=必要なサービス
+bname=お名前
+bbiz=店名・会社名（任意）
+btime=ご希望の時期
+bnote=詳しく教えてください
+bph=例：40 商品のオンラインストアが必要
+msgh=送信するメッセージ
+send=WhatsApp で送る
+copy=メッセージをコピー
+fLay=サービス
+fKon=お問い合わせ
+fLang=言語
+up=ページの先頭へ
+aj=業種
+al=画面サイズ
+ap=動画プレビュー
+aq=動画の位置
+ab=購入者の画面
+as=販売者側
+sv=ウェブサイト制作|EC サイト制作|業務システム開発|デザイン|動画編集
+sx=ウェブサイト|EC サイト|システム|デザイン|動画編集
+pick={x}を選ぶ
+picked=選択済み：{x}
+qw=どのようなサイトですか？
+qe=ストアに必要なものは？
+qs=何のためのシステムですか？
+qd=何をデザインしますか？
+qv=何のための動画ですか？
+ow=会社紹介|ランディングページ|カタログ|ポートフォリオ|予約
+oe=新しいストア|モールからの移行|オンライン決済|送料計算|販売代理店ページ
+os=レジ|在庫管理|レポート画面|予約|顧客ページ
+od=ロゴ|SNS 用コンテンツ|ポスターやチラシ|メニュー|パッケージ
+ov=Reels や TikTok|プロモーション|イベント記録|YouTube
+times=いつでも|できるだけ早く|1 か月以内|2～3 か月以内
+kafe=朝のコーヒー、ゆっくり話そう|毎日 08:00 から 22:00 まで営業。|メニューを見る|メニュー|場所|予約|カフェオレ|抹茶|ココア
+baju=一日中、軽やかに|新作コレクション、S から XL まで。|今すぐ購入|コレクション|サイズ|連絡先|プリーツシャツ|ボックス T|リネントップス
+vila=波の音で目覚める朝|3 部屋、プール付き、ビーチまで 5 分。|日程を見る|客室|ギャラリー|予約|海の部屋|庭の部屋|夕日の部屋
+yourbiz=店名
+prods=カフェオレ|クロワッサン|ジャスミン茶|ナシゴレン|アイスオレンジ|揚げバナナ
+stok=在庫 {n}
+habis=売り切れ
+kosong=商品を選ぶと新しい伝票が始まります。
+kurang={x}を減らす
+tambah={x}を増やす
+omzet=本日の売上
+trx=取引数
+size=サイズ {x}
+buy=今すぐ購入
+payh=お支払い
+payn=支払う
+ship=配送
+ships=通常|速達
+with=支払い方法
+pays=QRIS|銀行振込
+back=ストアに戻る
+ord=注文 #{n}
+sts=支払い済み|梱包済み|発送済み
+stm=販売者に注文が届きました。注文一覧から梱包してください。|梱包中です。注文一覧から発送してください。|荷物は購入者へ配送中です。
+again=買い物を続ける
+sales=売上
+todo=未発送
+inbox=届いた注文
+kemas=梱包
+kirim=発送
+sent=発送済み
+dhead=土曜の夜市
+dsub=土曜 18:00、中央公園
+wname=夕暮れ珈琲
+pals=赤|深緑|黄|青
+clips=日の出|コーヒーを淹れる|海辺の道|夜の街
+caps=朝はここから始まる。|ゆっくり淹れて。|そして出発。|明かりが灯るまで。
+klip=クリップ：{x}
+sec={n} 秒
+tc={a} / {b} 秒
+jeda=一時停止
+need=ご要望
+mnone=サービスを 1 つ以上選ぶと、ennCreative へのメッセージがここに作成されます。
+mhi=ennCreative 様、{n}と申します。
+mhib=ennCreative 様、{b}の{n}と申します。
+manon=（お名前）
+mneed=依頼したいサービス：
+mtime=時期
+mnote=備考
+wan=ennCreative の WhatsApp で開き、送信前に編集できます。
+copied=コピーしました
+marked=選択しました。コピーを押してください
+`
+};
+const LN={id:'Indonesia',en:'English',es:'Español',fr:'Français',zh:'中文',ja:'日本語'},LOC={id:'id-ID',en:'en-US',es:'es-ES',fr:'fr-FR',zh:'zh-CN',ja:'ja-JP'},DIC={};
+for(const l in L10)DIC[l]=Object.fromEntries(L10[l].trim().split('\n').map(x=>[x.slice(0,x.indexOf('=')),x.slice(x.indexOf('=')+1)]));
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),rp=n=>'Rp'+n.toLocaleString(S.lang=='es'?'de-DE':LOC[S.lang]);
+const tl=(l,k,o)=>(DIC[l][k]??DIC.id[k]??k).replace(/\{(\w)\}/g,(m,x)=>o?.[x]??m),t=(k,o)=>tl(S.lang,k,o),ls=(k,l=S.lang)=>tl(l,k).split('|');
 const put=(el,h)=>{const a=document.activeElement?.id;el.innerHTML=h;if(a&&document.activeElement?.id!==a)$(a)?.focus({preventScroll:true})};
 const still=matchMedia('(prefers-reduced-motion:reduce)');
-const SV={website:['Jasa Pembuatan Website','jasa website','Website seperti apa?',['Profil usaha','Landing page','Katalog','Portofolio','Booking']],ecommerce:['Jasa Pembuatan E-Commerce','jasa e-commerce','Toko online yang dibutuhkan?',['Toko baru','Pindah dari marketplace','Pembayaran online','Hitung ongkir','Portal reseller']],system:['Jasa Pembuatan System','jasa system','System untuk apa?',['Kasir','Stok barang','Dashboard laporan','Booking','Portal pelanggan']],design:['Jasa Design','jasa design','Apa yang perlu didesain?',['Logo','Konten media sosial','Poster atau flyer','Menu','Kemasan']],video:['Jasa Video Editor','jasa video editor','Video untuk apa?',['Reels atau TikTok','Promosi','Dokumentasi acara','YouTube']]};
+const SK=['website','ecommerce','system','design','video'],SI={website:'w',ecommerce:'e',system:'s',design:'d',video:'v'},svn=(k,l)=>ls('sv',l)[SK.indexOf(k)],svx=k=>ls('sx')[SK.indexOf(k)];
 const shop=()=>({stock:[24,9,30,12,4,16],cart:{0:2,1:1},sales:[{0:3,3:1},{2:2,5:2},{0:1,1:2,4:1}]});
 const shopE=()=>({step:'toko',item:0,size:'M',ship:0,pay:0,cur:0,no:1043,orders:[{no:1042,item:1,size:'L',ship:0,st:1},{no:1041,item:2,size:'S',ship:1,st:2}]});
-let S={ec:shopE(),wname:'Kopi Senja',wtype:'kafe',wview:'laptop',shop:shop(),dhead:'Pasar Malam Minggu',dsub:'Sabtu 18.00, Taman Kota',dfmt:'feed',dmot:'ombak',dcol:0,
- clips:[[0,3],[1,3],[2,3],[3,3]],sel:0,t:1.6,fx:{color:true,text:true,fade:true},pick:[],opt:{},bname:'',bbiz:'',btime:'Fleksibel',bnote:''};
+let S={lang:'id',ec:shopE(),wname:'Kopi Senja',wtype:'kafe',wview:'laptop',shop:shop(),dhead:'Pasar Malam Minggu',dsub:'Sabtu 18.00, Taman Kota',dfmt:'feed',dmot:'ombak',dcol:0,
+ clips:[[0,3],[1,3],[2,3],[3,3]],sel:0,t:1.6,fx:{color:true,text:true,fade:true},pick:[],opt:{},bname:'',bbiz:'',btime:0,bnote:''};
 
 /* ---------- Website ---------- */
 const svg=(b,vb='0 0 100 100',p='xMidYMid meet')=>`<svg viewBox="${vb}" preserveAspectRatio="${p}" aria-hidden="true">${b}</svg>`;
@@ -246,34 +1132,34 @@ const shirt=c=>`<path d="M30 18l14-7q6 9 12 0l14 7 16 18-13 9-5-6v49H32V39l-5 6-
 const room=c=>`<path d="M0 0h100v100H0z" fill="${c}"/><circle cx="66" cy="38" r="11" fill="#fff6dd"/><path d="M0 52h100v20H0z" fill="#1f6f7d"/><path d="M0 72h100v28H0z" fill="#e8dcc6"/><path d="M22 66h12v-8h32q12 0 12 12v14H22z" fill="#fff"/><path d="M22 74h56v10H22z" fill="#d5865f"/><path d="M0 0h9v100H0zM91 0h9v100h-9z" fill="#6b4a35"/>`;
 const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0q6-50 0-92l6-1q9 46 5 93z" fill="#5b3f2f"/><path d="M0-92q-30-24-56 4 30-10 56-4zM0-92q-14-34-48-32 32 8 48 32zM0-92q30-24 56 4-30-10-56-4zM0-92q14-34 48-32-32 8-48 32zM0-92q-34 4-38 34 16-26 38-34zM0-92q34 4 38 34-16-26-38-34z" fill="#1d5a45"/></g>`;
 const WEB={
- kafe:{c:['#fff4e2','#3a1d14','#b8432f','#fff','#f3d9b1'],h:'Kopi pagi, obrolan panjang',p:'Buka setiap hari pukul 08.00 sampai 22.00.',b:'Lihat menu',n:['Menu','Lokasi','Reservasi'],i:[['Kopi susu','Rp22.000','#a4683f'],['Matcha','Rp28.000','#8fae5d'],['Cokelat','Rp26.000','#5a2d1f']],d:cup,
+ kafe:{c:['#fff4e2','#3a1d14','#b8432f','#fff','#f3d9b1'],i:[[22000,'#a4683f'],[28000,'#8fae5d'],[26000,'#5a2d1f']],d:cup,
   s:`<path d="M0 0h400v300H0z" fill="#e79a5b"/><path d="M40 0h320v190H40z" fill="#ffd9a0"/><circle cx="270" cy="92" r="46" fill="#fff1cf"/><path d="M40 150q80-50 160-14t160-20v74H40z" fill="#c9713f"/><path d="M194 0h12v190h-12zM40 84h320v10H40z" fill="#7b3a26"/><path d="M0 214h400v86H0z" fill="#5a2a1d"/><path d="M0 214h400v10H0z" fill="#82412c"/><g transform="translate(92 74) scale(1.9)">${cup('#6e3b22')}</g><path d="M165 116q-14-18 0-34t0-34M195 116q-14-18 0-34t0-34" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>`},
- baju:{c:['#eef0fa','#171a3c','#3b46b0','#fff','#d3d8f1'],h:'Ringan dipakai seharian',p:'Koleksi baru, ukuran S sampai XL.',b:'Belanja sekarang',n:['Koleksi','Ukuran','Kontak'],i:[['Kemeja lipat','Rp189.000','#5b2a86'],['Kaus boxy','Rp129.000','#e4632e'],['Atasan linen','Rp219.000','#d7a03c']],d:shirt,
+ baju:{c:['#eef0fa','#171a3c','#3b46b0','#fff','#d3d8f1'],i:[[189000,'#5b2a86'],[129000,'#e4632e'],[219000,'#d7a03c']],d:shirt,
   s:`<path d="M0 0h400v300H0z" fill="#6474d8"/><path d="M0 0h400v300H250q-60-160 0-300z" fill="#8291ea"/><path d="M0 262h400v38H0z" fill="#3f4da6"/><path d="M24 48h352v8H24zM40 48h8v220h-8zM352 48h8v220h-8z" fill="#171a3c"/>${[['#fff',52],['#5b2a86',126],['#f3c14f',200]].map(([c,x])=>`<g transform="translate(${x} 62) scale(1.45)"><path d="M50 14V0" stroke="#171a3c" stroke-width="3"/>${shirt(c)}</g>`).join('')}`},
- vila:{c:['#eef7f3','#0f3438','#0f6c74','#fff','#bfe0db'],h:'Bangun dengan suara ombak',p:'Tiga kamar, kolam renang, lima menit ke pantai.',b:'Cek tanggal',n:['Kamar','Galeri','Booking'],i:[['Kamar laut','Rp950.000','#8fd0d8'],['Kamar taman','Rp750.000','#f2b98a'],['Kamar senja','Rp850.000','#e39a4f']],d:room,
+ vila:{c:['#eef7f3','#0f3438','#0f6c74','#fff','#bfe0db'],i:[[950000,'#8fd0d8'],[750000,'#f2b98a'],[850000,'#e39a4f']],d:room,
   s:`<path d="M0 0h400v300H0z" fill="#ffcf9e"/><circle cx="128" cy="104" r="38" fill="#fff3d6"/><path d="M0 128h400v60H0z" fill="#2f8f98"/><path d="M0 128h400v14H0z" fill="#62b5b8"/><path d="M0 184h400v116H0z" fill="#efe0c6"/><path d="M30 214h230l40 62H-10z" fill="#1fa6b2"/><path d="M30 214h230l8 12H22z" fill="#7fdade"/><path d="M232 112h150v96H232z" fill="#fff"/><path d="M212 116l95-58 95 58z" fill="#8a4b32"/><path d="M307 58l95 58h-95z" fill="#6d3825"/><path d="M252 138h46v70h-46zM318 138h48v44h-48z" fill="#0f6c74"/>${palm(62,232,1.35)}`}};
-const drawWeb=()=>{const w=WEB[S.wtype],n=S.wname.trim()||'Nama usaha',el=$('web');el.className='web'+(S.wview=='hp'?' hp':'');w.c.forEach((c,i)=>el.style.setProperty('--w'+i,c));
- el.innerHTML=`<div class="bar"><i></i><i></i><i></i><span>${esc(n)}</span></div><div class="top"><b>${esc(n)}</b><span>${w.n.map(x=>`<em style="font-style:normal">${x}</em>`).join('')}</span></div><div class="main"><div><h3>${w.h}</h3><p>${w.p}</p><span class="cta">${w.b}</span></div>${svg(w.s,'0 0 400 300','xMidYMid slice')}</div><div class="items">${w.i.map(([a,b,c])=>`<div>${svg(w.d(c),'0 0 100 100',S.wtype=='vila'?'xMidYMid slice':undefined)}<b>${a}</b>${b}</div>`).join('')}</div>`};
+const drawWeb=()=>{const w=WEB[S.wtype],x=ls(S.wtype),n=S.wname.trim()||t('yourbiz'),el=$('web');el.className='web'+(S.wview=='hp'?' hp':'');w.c.forEach((c,i)=>el.style.setProperty('--w'+i,c));
+ el.innerHTML=`<div class="bar"><i></i><i></i><i></i><span>${esc(n)}</span></div><div class="top"><b>${esc(n)}</b><span>${x.slice(3,6).map(y=>`<em style="font-style:normal">${y}</em>`).join('')}</span></div><div class="main"><div><h3>${x[0]}</h3><p>${x[1]}</p><span class="cta">${x[2]}</span></div>${svg(w.s,'0 0 400 300','xMidYMid slice')}</div><div class="items">${w.i.map(([b,c],i)=>`<div>${svg(w.d(c),'0 0 100 100',S.wtype=='vila'?'xMidYMid slice':undefined)}<b>${x[6+i]}</b>${rp(b)}</div>`).join('')}</div>`};
 
 /* ---------- E-Commerce ---------- */
-const EP=[['Kemeja lipat',189000,'#5b2a86','#ead9f3'],['Kaus boxy',129000,'#e4632e','#fdebcf'],['Atasan linen',219000,'#d7a03c','#fbedcf']],SH=[['Reguler',12000],['Kilat',25000]],PY=['QRIS','Transfer bank'],ST=['Dibayar','Dikemas','Dikirim'];
+let EP=[],SH=[],PY=[],ST=[],PR=[];
 const tot=o=>EP[o.item][1]+SH[o.ship][1];
 const drawEc=()=>{const e=S.ec,p=EP[e.item],bt=(a,on,t,x='')=>`<button id="${a.replace(/:/g,'-')}" data-a="${a}" aria-pressed="${on}"${x}>${t}</button>`,o=e.orders.find(o=>o.no==e.cur);
- const V={toko:()=>`<div class="hd">Lemari Rara<small>${p[0]}</small></div><div class="pic" style="background:${p[3]}">${svg(shirt(p[2]))}</div><div class="bd"><div class="th">${EP.map((x,i)=>bt('eitem:'+i,i==e.item,svg(shirt(x[2])),` style="background:${x[3]}" aria-label="${x[0]}"`)).join('')}</div><div class="ln"><span>Ukuran ${e.size}</span><b>${rp(p[1])}</b></div><div class="chips">${['S','M','L','XL'].map(z=>bt('esize:'+z,z==e.size,z)).join('')}</div><button class="btn" id="ego" data-a="estep:bayar">Beli sekarang</button></div>`,
- bayar:()=>`<div class="hd">Pembayaran</div><div class="bd full"><div class="ln"><span>${p[0]}, ukuran ${e.size}</span><b>${rp(p[1])}</b></div><h3 style="font-size:17px">Pengiriman</h3><div class="chips">${SH.map((x,i)=>bt('eship:'+i,i==e.ship,`${x[0]}<br>${rp(x[1])}`,' style="border-radius:12px"')).join('')}</div><h3 style="font-size:17px">Bayar dengan</h3><div class="chips">${PY.map((x,i)=>bt('epay:'+i,i==e.pay,x)).join('')}</div><div class="ln" style="margin-top:14px;font-size:18px"><b>Total</b><b>${rp(tot(e))}</b></div><button class="btn" id="ego" data-a="eorder">Bayar</button><button class="btn line" id="eback" data-a="estep:toko">Kembali ke toko</button></div>`,
- status:()=>`<div class="hd">Pesanan #${o.no}</div><div class="pic" style="background:${EP[o.item][3]}">${svg(shirt(EP[o.item][2]))}</div><div class="bd"><div class="ln"><span>${EP[o.item][0]}, ukuran ${o.size}</span><b>${rp(tot(o))}</b></div><ol class="st">${ST.map((x,i)=>`<li class="${i<=o.st?'ok':''}">${x}</li>`).join('')}</ol><p>${['Pesanan sudah masuk ke penjual. Kemas dari daftar pesanan.','Sedang dikemas. Kirim dari daftar pesanan.','Paket dalam perjalanan ke pembeli.'][o.st]}</p><button class="btn" id="ego" data-a="estep:toko">Belanja lagi</button></div>`};
+ const V={toko:()=>`<div class="hd">Lemari Rara<small>${p[0]}</small></div><div class="pic" style="background:${p[3]}">${svg(shirt(p[2]))}</div><div class="bd"><div class="th">${EP.map((x,i)=>bt('eitem:'+i,i==e.item,svg(shirt(x[2])),` style="background:${x[3]}" aria-label="${x[0]}"`)).join('')}</div><div class="ln"><span>${t('size',{x:e.size})}</span><b>${rp(p[1])}</b></div><div class="chips">${['S','M','L','XL'].map(z=>bt('esize:'+z,z==e.size,z)).join('')}</div><button class="btn" id="ego" data-a="estep:bayar">${t('buy')}</button></div>`,
+ bayar:()=>`<div class="hd">${t('payh')}</div><div class="bd full"><div class="ln"><span>${p[0]}, ${t('size',{x:e.size})}</span><b>${rp(p[1])}</b></div><h3 style="font-size:17px">${t('ship')}</h3><div class="chips">${SH.map((x,i)=>bt('eship:'+i,i==e.ship,`${x[0]}<br>${rp(x[1])}`,' style="border-radius:12px"')).join('')}</div><h3 style="font-size:17px">${t('with')}</h3><div class="chips">${PY.map((x,i)=>bt('epay:'+i,i==e.pay,x)).join('')}</div><div class="ln" style="margin-top:14px;font-size:18px"><b>${t('total')}</b><b>${rp(tot(e))}</b></div><button class="btn" id="ego" data-a="eorder">${t('payn')}</button><button class="btn line" id="eback" data-a="estep:toko">${t('back')}</button></div>`,
+ status:()=>`<div class="hd">${t('ord',{n:o.no})}</div><div class="pic" style="background:${EP[o.item][3]}">${svg(shirt(EP[o.item][2]))}</div><div class="bd"><div class="ln"><span>${EP[o.item][0]}, ${t('size',{x:o.size})}</span><b>${rp(tot(o))}</b></div><ol class="st">${ST.map((x,i)=>`<li class="${i<=o.st?'ok':''}">${x}</li>`).join('')}</ol><p>${ls('stm')[o.st]}</p><button class="btn" id="ego" data-a="estep:toko">${t('again')}</button></div>`};
  put($('ph1'),V[o||e.step!='status'?e.step:'toko']());
- put($('sel'),`<div class="tp"><div>Penjualan<strong>${rp(e.orders.reduce((a,x)=>a+tot(x),0))}</strong></div><div>Perlu dikirim<strong>${e.orders.filter(x=>x.st<2).length}</strong></div></div><h3>Pesanan masuk</h3><ul>${e.orders.slice(0,4).map(x=>`<li class="${x.st?'':'new'}">${svg(shirt(EP[x.item][2]))}<div><b>#${x.no} ${EP[x.item][0]}</b><span>${x.size}, ${SH[x.ship][0]}, ${rp(tot(x))}</span></div>${x.st<2?`<button class="btn" id="e${x.no}" data-a="enext:${x.no}">${x.st?'Kirim':'Kemas'}</button>`:'<span class="done">Terkirim</span>'}</li>`).join('')}</ul>`)};
+ put($('sel'),`<div class="tp"><div>${t('sales')}<strong>${rp(e.orders.reduce((a,x)=>a+tot(x),0))}</strong></div><div>${t('todo')}<strong>${e.orders.filter(x=>x.st<2).length}</strong></div></div><h3>${t('inbox')}</h3><ul>${e.orders.slice(0,4).map(x=>`<li class="${x.st?'':'new'}">${svg(shirt(EP[x.item][2]))}<div><b>#${x.no} ${EP[x.item][0]}</b><span>${x.size}, ${SH[x.ship][0]}, ${rp(tot(x))}</span></div>${x.st<2?`<button class="btn" id="e${x.no}" data-a="enext:${x.no}">${t(x.st?'kirim':'kemas')}</button>`:`<span class="done">${t('sent')}</span>`}</li>`).join('')}</ul>`)};
 
 /* ---------- System ---------- */
-const PR=[['Kopi susu',22000],['Croissant',28000],['Teh melati',15000],['Nasi goreng',35000],['Es jeruk',18000],['Pisang goreng',20000]];
+const PP=[22000,28000,15000,35000,18000,20000];
 const sum=c=>Object.entries(c).reduce((a,[i,q])=>a+PR[i][1]*q,0);
 const drawShop=()=>{const s=S.shop,T=sum(s.cart);
- put($('prods'),PR.map(([n,p],i)=>{const l=s.stock[i]-(s.cart[i]||0);return `<button id="p${i}" data-a="add:${i}"${l<1?' disabled':''}><b>${n}</b><span>${rp(p)}</span><small${l<5?' class="low"':''}>${l<1?'Stok habis':'Stok '+l}</small></button>`}).join(''));
- const c=Object.entries(s.cart);put($('cart'),c.length?c.map(([i,q])=>`<li><span>${PR[i][0]}</span><span class="q"><button id="m${i}" data-a="sub:${i}" aria-label="Kurangi ${PR[i][0]}">−</button><span>${q}</span><button id="a${i}" data-a="add:${i}" aria-label="Tambah ${PR[i][0]}"${s.stock[i]<=q?' disabled':''}>+</button></span><span>${rp(PR[i][1]*q)}</span></li>`).join(''):'<li style="display:block">Ketuk produk untuk mulai nota baru.</li>');
- $('total').textContent=rp(T);$('pay').disabled=!T;$('undo').disabled=s.sales.length<=3;$('undo').title='Batalkan pembayaran terakhir';
+ put($('prods'),PR.map(([n,p],i)=>{const l=s.stock[i]-(s.cart[i]||0);return `<button id="p${i}" data-a="add:${i}"${l<1?' disabled':''}><b>${n}</b><span>${rp(p)}</span><small${l<5?' class="low"':''}>${l<1?t('habis'):t('stok',{n:l})}</small></button>`}).join(''));
+ const c=Object.entries(s.cart);put($('cart'),c.length?c.map(([i,q])=>`<li><span>${PR[i][0]}</span><span class="q"><button id="m${i}" data-a="sub:${i}" aria-label="${t('kurang',{x:PR[i][0]})}">−</button><span>${q}</span><button id="a${i}" data-a="add:${i}" aria-label="${t('tambah',{x:PR[i][0]})}"${s.stock[i]<=q?' disabled':''}>+</button></span><span>${rp(PR[i][1]*q)}</span></li>`).join(''):`<li style="display:block">${t('kosong')}</li>`);
+ $('total').textContent=rp(T);$('pay').disabled=!T;$('undo').disabled=s.sales.length<=3;
  const u=PR.map((_,i)=>s.sales.reduce((a,x)=>a+(x[i]||0),0)),top=u.map((q,i)=>[q,i]).sort((a,b)=>b[0]-a[0]).slice(0,4),m=top[0][0];
- $('rep').innerHTML=`<div>Omzet hari ini<strong>${rp(s.sales.reduce((a,x)=>a+sum(x),0))}</strong></div><div>Transaksi<strong>${s.sales.length}</strong></div><div class="bars">${top.map(([q,i])=>`<div><span>${PR[i][0]}</span><i style="width:${q/m*100}%"></i><span>${q}</span></div>`).join('')}</div>`};
+ $('rep').innerHTML=`<div>${t('omzet')}<strong>${rp(s.sales.reduce((a,x)=>a+sum(x),0))}</strong></div><div>${t('trx')}<strong>${s.sales.length}</strong></div><div class="bars">${top.map(([q,i])=>`<div><span>${PR[i][0]}</span><i style="width:${q/m*100}%"></i><span>${q}</span></div>`).join('')}</div>`};
 
 /* ---------- Design ---------- */
 const PAL=[['#e8452c','#fff1d6','#1b2a6b','Merah'],['#103d3a','#f6e7c8','#f2a541','Hijau tua'],['#f4c542','#2a1a5e','#e4572e','Kuning'],['#1c3fae','#f4f1e6','#ffb43d','Biru']];
@@ -283,8 +1169,8 @@ const MOT={
  anyam:([b,f,a])=>Array.from({length:49},(_,i)=>{const x=i%7*15-2,y=(i/7|0)*15-2,v=(i%7+(i/7|0))%2;return y<40?'':[0,1,2].map(k=>v?`<path d="M${x+k*5} ${y}h3.6v15h-3.6z" fill="${k%2?f:a}"/>`:`<path d="M${x} ${y+k*5}h15v3.6h-15z" fill="${k%2?a:f}"/>`).join('')}).join('')};
 const drawDesign=()=>{const p=PAL[S.dcol],el=$('poster'),r={feed:[1,1],story:[9,16],banner:[16,9]}[S.dfmt],st=el.parentNode,cs=getComputedStyle(st),W=st.clientWidth-2*parseFloat(cs.paddingLeft),H=st.clientHeight-2*parseFloat(cs.paddingTop),k=Math.min(W/r[0],H/r[1]);
  el.style.cssText=`width:${r[0]*k}px;height:${r[1]*k}px;background:${p[0]};color:${p[1]}`;
- el.innerHTML=svg(MOT[S.dmot](p),'0 0 100 100',S.dfmt=='banner'?'xMaxYMax meet':'xMidYMax slice')+`<div><b>${esc(S.dhead||'Judul Anda')}</b><span style="background:${p[1]};color:${p[0]=='#f4c542'?'#fff':p[2]=='#1b2a6b'?p[2]:p[0]}">${esc(S.dsub||'Keterangan')}</span></div>`};
-put($('sw'),PAL.map((p,i)=>`<button data-a="dcol:${i}" aria-label="${p[3]}" title="${p[3]}" style="background:linear-gradient(90deg,${p[0]} 50%,${p[2]} 50%)"></button>`).join(''));
+ el.innerHTML=svg(MOT[S.dmot](p),'0 0 100 100',S.dfmt=='banner'?'xMaxYMax meet':'xMidYMax slice')+`<div><b>${esc(S.dhead||t('judul'))}</b><span style="background:${p[1]};color:${p[0]=='#f4c542'?'#fff':p[2]=='#1b2a6b'?p[2]:p[0]}">${esc(S.dsub||t('ket'))}</span></div>`};
+const drawSw=()=>put($('sw'),PAL.map((p,i)=>`<button id="sw${i}" data-a="dcol:${i}" aria-label="${ls('pals')[i]}" title="${ls('pals')[i]}" style="background:linear-gradient(90deg,${p[0]} 50%,${p[2]} 50%)"></button>`).join(''));
 
 /* ---------- Video ---------- */
 const hills=(y,o,c)=>`<path d="M-160 180V${y}${'q40-34 80 0t80 0'.repeat(4)}V180z" fill="${c}" transform="translate(${-o%160} 0)"/>`;
@@ -295,32 +1181,44 @@ const CL=[
  ['Malam di kota','Sampai lampu menyala.','#a9a3e6',k=>`<path d="M0 0h320v180H0z" fill="#2b2a6b"/><path d="M0 90h320v90H0z" fill="#5a3f8f"/><circle cx="${240-k*24}" cy="40" r="17" fill="#fdf3d8"/><circle cx="${233-k*24}" cy="36" r="15" fill="#2b2a6b"/>${[[0,70,50],[54,98,42],[100,48,56],[160,86,44],[208,60,50],[262,92,58]].map(([x,y,w],b)=>`<path d="M${x} ${y}h${w}v130h-${w}z" fill="${b%2?'#17163f':'#1f1e52'}"/>`+Array.from({length:18},(_,i)=>{const X=x+7+i%3*(w-12)/3,Y=y+10+(i/3|0)*18;return `<path d="M${X} ${Y}h8v10h-8z" fill="${((i*7+b*5)%18)/18<k*1.15?'#ffd37a':'#34336f'}"/>`}).join('')).join('')}`]];
 let playing=false;
 const total=()=>S.clips.reduce((a,c)=>a+c[1],0);
+const t0=t;
 const frame=()=>{let t=S.t,i=0,T=total();while(i<S.clips.length-1&&t>=S.clips[i][1])t-=S.clips[i++][1];
  const [id,d]=S.clips[i],nx=S.clips[i+1],k=Math.min(1,t/d);let h=CL[id][3](k);
  if(S.fx.fade&&nx&&d-t<.6)h+=`<g opacity="${1-(d-t)/.6}">${CL[nx[0]][3](0)}</g>`;
  const m=$('mon');m.style.filter=S.fx.color?'none':'saturate(.35) contrast(.72) brightness(1.08)';
  if(S.fx.text)h+=`<text x="160" y="165" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="700" font-size="15" fill="#fff" stroke="#0c1e22" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${CL[id][1]}</text>`;
- m.innerHTML=h;const pc=S.t/T;$('seek').value=pc*1000;$('ph').style.left=pc*100+'%';const f=x=>'0.'+x.toFixed(1).padStart(4,'0').replace('.',',');$('tc').textContent=`${S.t.toFixed(1).replace('.',',')} dari ${T} detik`};
-const drawVideo=()=>{put($('trk'),S.clips.map(([id,d],i)=>`<button id="k${id}" data-a="csel:${i}" aria-pressed="${i==S.sel}" style="flex:${d} 1 0;background:${CL[id][2]}">${CL[id][0]}<br><span style="font-weight:500">${d} dtk</span></button>`).join('')+'<i id="ph"></i>');
- const [id,d]=S.clips[S.sel];$('cname').textContent='Klip: '+CL[id][0];$('cl').disabled=!S.sel;$('cr').disabled=S.sel==S.clips.length-1;$('cm').disabled=d<2;$('cp').disabled=d>5;for(const b of['cl','cr','cm','cp'])$(b).style.opacity=$(b).disabled?.4:1;S.t=Math.min(S.t,total());frame()};
-let last=0;const tick=n=>{if(!playing)return;if(n-last>30){S.t+=Math.min(.1,(n-last)/1000);last=n;if(S.t>=total()){S.t=total();playing=false;$('play').textContent='Putar'}frame()}requestAnimationFrame(tick)};
+ m.innerHTML=h;const pc=S.t/T;$('seek').value=pc*1000;$('ph').style.left=pc*100+'%';$('tc').textContent=t0('tc',{a:S.t.toLocaleString(LOC[S.lang],{minimumFractionDigits:1,maximumFractionDigits:1}),b:T})};
+const drawVideo=()=>{put($('trk'),S.clips.map(([id,d],i)=>`<button id="k${id}" data-a="csel:${i}" aria-pressed="${i==S.sel}" style="flex:${d} 1 0;background:${CL[id][2]}">${CL[id][0]}<br><span style="font-weight:500">${t('sec',{n:d})}</span></button>`).join('')+'<i id="ph"></i>');
+ const [id,d]=S.clips[S.sel];$('cname').textContent=t('klip',{x:CL[id][0]});$('cl').disabled=!S.sel;$('cr').disabled=S.sel==S.clips.length-1;$('cm').disabled=d<2;$('cp').disabled=d>5;for(const b of['cl','cr','cm','cp'])$(b).style.opacity=$(b).disabled?.4:1;S.t=Math.min(S.t,total());frame()};
+let last=0;const tick=n=>{if(!playing)return;if(n-last>30){S.t+=Math.min(.1,(n-last)/1000);last=n;if(S.t>=total()){S.t=total();playing=false;$('play').textContent=t('putar')}frame()}requestAnimationFrame(tick)};
 
 /* ---------- Kebutuhan ---------- */
-const message=()=>`Halo ennCreative, saya ${S.bname.trim()||'(nama Anda)'}${S.bbiz.trim()?' dari '+S.bbiz.trim():''}.\n\nSaya butuh:\n${S.pick.map(k=>'- '+SV[k][0]+((S.opt[k]||[]).length?': '+S.opt[k].join(', '):'')).join('\n')}\n\nWaktu: ${S.btime}${S.bnote.trim()?'\nCatatan: '+S.bnote.trim():''}`;
-const drawBrief=()=>{const n=S.pick.length;$('navb').textContent=n?`Kebutuhan Anda (${n})`:'Kebutuhan Anda';
- $('msg').textContent=n?message():'Pilih minimal satu layanan. Pesan untuk ennCreative akan tersusun di sini.';
+const optL=(k,l)=>(S.opt[k]||[]).map(i=>ls('o'+SI[k],l)[i]).join(', ');
+const message=()=>{const n=S.bname.trim()||t('manon'),b=S.bbiz.trim(),L=l=>S.pick.map(k=>svn(k,l)+(optL(k,l)?': '+optL(k,l):''));
+ return `${t(b?'mhib':'mhi',{n,b})}\n\n${t('mneed')}\n${L().map(x=>'- '+x).join('\n')}\n\n${t('mtime')}: ${ls('times')[S.btime]}${S.bnote.trim()?`\n${t('mnote')}: `+S.bnote.trim():''}`
+ /* ringkasan bahasa Indonesia untuk tim ennCreative */+(S.lang=='id'?'':`\n\n[Indonesia] ${L('id').join('; ')}. Waktu: ${ls('times','id')[S.btime]}. Bahasa: ${LN[S.lang]}.`)};
+const drawBrief=()=>{const n=S.pick.length;$('navb').textContent=t('need')+(n?` (${n})`:'');
+ $('msg').textContent=n?message():t('mnone');
  const w=$('wa');w.setAttribute('aria-disabled',!n);$('copy').setAttribute('aria-disabled',!n);if(n)w.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message())}`;else w.removeAttribute('href');
- $('wan').textContent=WHATSAPP?'Pesan terbuka di WhatsApp ennCreative (0813-3980-0335) dan bisa Anda ubah sebelum dikirim.':'Nomor WhatsApp ennCreative belum dipasang, jadi WhatsApp akan meminta Anda memilih kontak.'};
-const drawQs=()=>put($('qs'),S.pick.map(k=>`<div class="q"><span>${SV[k][2]}</span><div class="chips">${SV[k][3].map((o,i)=>`<button type="button" id="o${k}${i}" data-a="opt:${k}:${i}" aria-pressed="${(S.opt[k]||[]).includes(o)}">${o}</button>`).join('')}</div></div>`).join(''));
+ $('wan').textContent=t('wan')};
+const drawQs=()=>put($('qs'),S.pick.map(k=>`<div class="q"><span>${t('q'+SI[k])}</span><div class="chips">${ls('o'+SI[k]).map((o,i)=>`<button type="button" id="o${k}${i}" data-a="opt:${k}:${i}" aria-pressed="${(S.opt[k]||[]).includes(i)}">${o}</button>`).join('')}</div></div>`).join(''));
 
 const marks=()=>{for(const b of document.querySelectorAll('[data-a]')){const [a,v]=b.dataset.a.split(':');
- if(a=='pick'){const on=S.pick.includes(v);b.setAttribute('aria-pressed',on);if(!('s'in b.dataset))b.textContent=(on?'Sudah dipilih: ':'Pilih ')+SV[v][1]}
- else if(['wtype','wview','dfmt','dmot','dcol'].includes(a))b.setAttribute('aria-pressed',String(S[a])==v);else if(a=='fx')b.setAttribute('aria-pressed',S.fx[v])}};
+ if(a=='pick'){const on=S.pick.includes(v);b.setAttribute('aria-pressed',on);if(!('s'in b.dataset))b.textContent=t(on?'picked':'pick',{x:svx(v)})}
+ else if(['wtype','wview','dfmt','dmot','dcol'].includes(a))b.setAttribute('aria-pressed',String(S[a])==v);else if(a=='lang')b.setAttribute('aria-pressed',S.lang==v);else if(a=='fx')b.setAttribute('aria-pressed',S.fx[v])}};
 const KEY='enncreative-v1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-const all=()=>{for(const i of['wname','dhead','dsub','bname','bbiz','btime','bnote'])$(i).value=S[i];drawWeb();drawEc();drawShop();drawDesign();drawVideo();drawQs();drawBrief();marks()};
+/* ganti bahasa: teks tetap, isi demo, dan pesan kebutuhan */
+const nb=x=>x.replace(/e-commerce|EC サイト/gi,m=>`<span class="nb">${m}</span>`);
+for(const e of document.querySelectorAll('[data-t]'))DIC.id[e.dataset.t]??=e.textContent;for(const e of document.querySelectorAll('[data-ta]'))DIC.id[e.dataset.ta]??=e.ariaLabel||e.getAttribute('aria-label');DIC.id.bph=$('bnote').placeholder;
+$('lang').innerHTML=Object.entries(LN).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('lg').innerHTML=Object.entries(LN).map(([k,n])=>`<button type="button" lang="${k}" id="l-${k}" data-a="lang:${k}">${n}</button>`).join('');
+const names=()=>{const b=ls('baju').slice(6),C=['#5b2a86','#e4632e','#d7a03c'],G=['#ead9f3','#fdebcf','#fbedcf'],P=[189000,129000,219000];EP=P.map((p,i)=>[b[i],p,C[i],G[i]]);SH=ls('ships').map((n,i)=>[n,[12000,25000][i]]);PY=ls('pays');ST=ls('sts');PR=ls('prods').map((n,i)=>[n,PP[i]]);const c=ls('clips'),k=ls('caps');CL.forEach((x,i)=>{x[0]=c[i];x[1]=k[i]})};
+const setLang=l=>{for(const k of['wname','dhead','dsub'])if(Object.keys(LN).some(x=>tl(x,k)==S[k]))S[k]=tl(l,k);S.lang=l;document.documentElement.lang=l;$('lang').value=l;$('lcode').textContent=l.toUpperCase();
+ for(const e of document.querySelectorAll('[data-t]'))e.innerHTML=nb(t(e.dataset.t));for(const e of document.querySelectorAll('[data-ta]'))e.setAttribute('aria-label',t(e.dataset.ta));$('bnote').placeholder=t('bph');
+ $('play').textContent=t(playing?'jeda':'putar');$('btime').innerHTML=ls('times').map((x,i)=>`<option value="${i}">${x}</option>`).join('');names();all()};
+const all=()=>{drawSw();for(const i of['wname','dhead','dsub','bname','bbiz','btime','bnote'])$(i).value=S[i];drawWeb();drawEc();drawShop();drawDesign();drawVideo();drawQs();drawBrief();marks()};
 
 const flip=(l,v)=>l.includes(v)?l.filter(x=>x!=v):[...l,v];
-const ACT={eitem:i=>{S.ec.item=+i;drawEc()},esize:z=>{S.ec.size=z;drawEc()},eship:i=>{S.ec.ship=+i;drawEc()},epay:i=>{S.ec.pay=+i;drawEc()},estep:v=>{S.ec.step=v;drawEc()},
+const ACT={lang:l=>{if(LN[l])setLang(l)},eitem:i=>{S.ec.item=+i;drawEc()},esize:z=>{S.ec.size=z;drawEc()},eship:i=>{S.ec.ship=+i;drawEc()},epay:i=>{S.ec.pay=+i;drawEc()},estep:v=>{S.ec.step=v;drawEc()},
  eorder:()=>{const e=S.ec;e.orders.unshift({no:e.no,item:e.item,size:e.size,ship:e.ship,st:0});e.cur=e.no++;e.step='status';drawEc()},enext:n=>{const o=S.ec.orders.find(o=>o.no==n);if(o.st<2)o.st++;drawEc()},
  wtype:v=>{S.wtype=v;drawWeb()},wview:v=>{S.wview=v;drawWeb()},dfmt:v=>{S.dfmt=v;drawDesign()},dmot:v=>{S.dmot=v;drawDesign()},dcol:v=>{S.dcol=+v;drawDesign()},
  add:i=>{const s=S.shop;if((s.cart[i]||0)<s.stock[i])s.cart[i]=(s.cart[i]||0)+1;drawShop()},sub:i=>{const c=S.shop.cart;if(!--c[i])delete c[i];drawShop()},
@@ -329,16 +1227,18 @@ const ACT={eitem:i=>{S.ec.item=+i;drawEc()},esize:z=>{S.ec.size=z;drawEc()},eshi
  csel:i=>{S.sel=+i;S.t=S.clips.slice(0,i).reduce((a,c)=>a+c[1],0)+(playing?0:S.clips[i][1]*.45);drawVideo()},
  cmove:d=>{const j=S.sel+ +d;if(j<0||j>=S.clips.length)return;[S.clips[S.sel],S.clips[j]]=[S.clips[j],S.clips[S.sel]];S.sel=j;S.t=S.clips.slice(0,j).reduce((a,c)=>a+c[1],0)+S.clips[j][1]*.45;drawVideo()},
  cdur:d=>{const c=S.clips[S.sel];c[1]=Math.max(1,Math.min(6,c[1]+ +d));drawVideo()},fx:v=>{S.fx[v]=!S.fx[v];frame()},
- play:()=>{playing=!playing;$('play').textContent=playing?'Jeda':'Putar';if(playing){if(S.t>=total()-.05)S.t=0;last=performance.now();requestAnimationFrame(tick)}},
- pick:v=>{S.pick=flip(S.pick,v);drawQs();drawBrief()},opt:(k,i)=>{S.opt[k]=flip(S.opt[k]||[],SV[k][3][i]);drawQs();drawBrief()},
- copy:async()=>{if(!S.pick.length)return;const b=$('copy');try{await navigator.clipboard.writeText(message());b.textContent='Pesan tersalin'}catch{const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Teks ditandai, tekan salin'}setTimeout(()=>b.textContent='Salin pesan',2200)}};
+ play:()=>{playing=!playing;$('play').textContent=t(playing?'jeda':'putar');if(playing){if(S.t>=total()-.05)S.t=0;last=performance.now();requestAnimationFrame(tick)}},
+ pick:v=>{S.pick=flip(S.pick,v);drawQs();drawBrief()},opt:(k,i)=>{S.opt[k]=flip(S.opt[k]||[],+i);drawQs();drawBrief()},
+ copy:async()=>{if(!S.pick.length)return;const b=$('copy');try{await navigator.clipboard.writeText(message());b.textContent=t('copied')}catch{const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent=t('marked')}setTimeout(()=>b.textContent=t('copy'),2200)}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const [a,...v]=b.dataset.a.split(':');ACT[a](...v);marks();save()});
-document.addEventListener('input',e=>{const i=e.target.id;if(i=='seek'){S.t=e.target.value/1000*total();frame();return}if(!(i in S))return;S[i]=e.target.value;if(i=='wname')drawWeb();else if(i[0]=='d')drawDesign();else drawBrief();save()});
+document.addEventListener('input',e=>{const i=e.target.id;if(i=='seek'){S.t=e.target.value/1000*total();frame();return}if(i=='lang'){ACT.lang(e.target.value);marks();save();return}if(!(i in S))return;S[i]=i=='btime'?+e.target.value:e.target.value;if(i=='wname')drawWeb();else if(i[0]=='d')drawDesign();else drawBrief();save()});
 $('form').addEventListener('submit',e=>e.preventDefault());
 const roP=new ResizeObserver(()=>drawDesign());
 const hd=$('top'),onS=()=>hd.classList.toggle('on',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
 
-const start=d=>{let o=d&&d.wtype?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&WEB[o.wtype])S={...S,...o};all();roP.observe($('poster').parentNode)};
+const start=d=>{let o=d&&d.wtype?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&WEB[o.wtype])S={...S,...o};
+ /* data tersimpan dari versi lama menyimpan teks, bukan nomor pilihan */if(typeof S.btime!='number')S.btime=Math.max(0,ls('times','id').indexOf(S.btime));for(const k in S.opt)S.opt[k]=S.opt[k].map(x=>typeof x=='number'?x:ls('o'+SI[k],'id').indexOf(x)).filter(x=>x>=0);
+ const u=new URLSearchParams(location.search).get('lang');setLang(LN[u]?u:LN[S.lang]?S.lang:'id');roP.observe($('poster').parentNode)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 
 /* ---------- Marmer: garis pointer menggeser kisi, shader menggambar uratnya ---------- */
